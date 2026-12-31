@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HIPORTAL — Volleyball Club • Kalipan</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- OneSignal Web SDK (Opsional / Siap Konfigurasi App ID di Editor) -->
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+
+  <style>
+    :root {
+      --bg-navy: #071224;
+      --card-navy: #0d1d36;
+      --card-navy-2: #122645;
+      --gold: #d9a74a;
+      --gold-bright: #f3cf7a;
+      --crimson: #a81c2c;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-navy);
+      color: #f8fafc;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    .gold-border {
+      border: 1px solid rgba(217, 167, 74, 0.35);
+      box-shadow: 0 0 0 1px rgba(217, 167, 74, 0.08), 0 14px 32px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    .gold-glow-card {
+      background: linear-gradient(145deg, rgba(19, 39, 70, 0.96) 0%, rgba(9, 21, 41, 0.98) 100%);
+      border: 1px solid rgba(217, 167, 74, 0.45);
+      box-shadow:
+        inset 0 1px 0 rgba(243, 207, 122, 0.25),
+        0 12px 28px -8px rgba(0, 0, 0, 0.7),
+        0 0 24px -10px rgba(217, 167, 74, 0.35);
+    }
+
+    .hero-court-bg {
+      background:
+        radial-gradient(circle at 82% 25%, rgba(217, 167, 74, 0.28), transparent 48%),
+        radial-gradient(circle at 15% 85%, rgba(30, 64, 115, 0.45), transparent 55%),
+        linear-gradient(135deg, #0b1b33 0%, #13294a 55%, #091528 100%);
+    }
+
+    .gold-btn {
+      background: linear-gradient(180deg, #f3cf7a 0%, #d49f3e 100%);
+      color: #091324;
+      box-shadow: 0 6px 20px -4px rgba(217, 167, 74, 0.55);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .gold-btn:active {
+      transform: scale(0.97);
+    }
+
+    .ticker-fade {
+      animation: fadeSlide 0.45s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #071224;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(217, 167, 74, 0.35);
+      border-radius: 9999px;
+    }
+
+    .safe-bottom {
+      padding-bottom: max(12px, env(safe-area-inset-bottom));
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#071224] text-slate-100 selection:bg-amber-400/30 selection:text-amber-200">
+
+  <!-- ========================================================= -->
+  <!-- LAYAR AWAL (SPLASH / START SCREEN)                        -->
+  <!-- ========================================================= -->
+  <section id="startScreen" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-6 py-10 hero-court-bg">
+    <div class="absolute inset-0 pointer-events-none opacity-25" style="background-image: radial-gradient(#d9a74a 1px, transparent 1px); background-size: 28px 28px;"></div>
+
+    <div class="relative z-10 w-full max-w-md flex flex-col items-center text-center">
+      <div class="relative mb-6">
+        <div class="absolute -inset-3 rounded-full bg-amber-400/20 blur-xl"></div>
+        <img
+          id="startLogo"
+          src="https://placehold.co/220x220/0d1d36/f3cf7a?text=HIPORTAL"
+          onerror="this.src='https://placehold.co/220x220/0d1d36/f3cf7a?text=HIPORTAL'"
+          alt="Logo HIPORTAL"
+          class="relative w-32 h-32 sm:w-36 sm:h-36 rounded-full object-cover border-2 border-amber-400/80 shadow-2xl"
+        />
+      </div>
+
+      <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase bg-amber-400/15 text-amber-300 border border-amber-400/35 mb-3">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Portal Resmi Klub
+      </span>
+
+      <h1 id="startClubName" class="font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-white">
+        HIPORTAL
+      </h1>
+      <p id="startSubName" class="mt-2 text-xs sm:text-sm tracking-[0.22em] uppercase text-amber-200/80 font-medium">
+        VOLLEYBALL CLUB • KALIPAN
+      </p>
+      <p id="startTagline" class="mt-4 text-sm text-slate-300/90 max-w-xs leading-relaxed">
+        Informasi jadwal, program kerja, galeri kegiatan, donasi QRIS, pengumuman, dan diskusi komunitas dalam satu genggaman.
+      </p>
+
+      <button
+        id="btnStartApp"
+        type="button"
+        class="mt-8 w-full max-w-xs gold-btn font-display font-extrabold text-base py-4 px-8 rounded-2xl flex items-center justify-center gap-2.5 cursor-pointer"
+      >
+        <span>START</span>
+        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+      </button>
+
+      <div class="mt-6 flex items-center gap-3 text-[11px] text-slate-400">
+        <span class="inline-flex items-center gap-1.5">
+          <span id="firebaseStatusDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span id="firebaseStatusText">Mode Lokal (Siap Firebase)</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- KONTAINER UTAMA APLIKASI                                  -->
+  <!-- ========================================================= -->
+  <div id="appShell" class="hidden min-h-screen flex flex-col items-center bg-[#071224]">
+    <div class="w-full max-w-[460px] min-h-screen flex flex-col bg-[#071224] relative shadow-2xl border-x border-amber-400/10">
+
+      <!-- TOP HEADER (Mirip Referensi) -->
+      <header class="sticky top-0 z-30 bg-[#071224]/95 backdrop-blur-md border-b border-amber-400/15 px-4 py-3 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <img
+            id="headerLogo"
+            src="https://placehold.co/96x96/0d1d36/f3cf7a?text=HP"
+            onerror="this.src='https://placehold.co/96x96/0d1d36/f3cf7a?text=HP'"
+            alt="Logo"
+            class="w-11 h-11 rounded-full object-cover border border-amber-400/70 shrink-0"
+          />
+          <div class="min-w-0">
+            <h2 id="headerTitle" class="font-display font-extrabold text-lg leading-tight tracking-wide text-white truncate">
+              HIPORTAL
+            </h2>
+            <p id="headerSubtitle" class="text-[10px] tracking-[0.16em] uppercase text-slate-300/80 truncate">
+              VOLLEYBALL CLUB • KALIPAN
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- Tombol Notifikasi / Papan Pengumuman -->
+          <button
+            type="button"
+            onclick="switchTab('announcements')"
+            class="relative p-2.5 rounded-xl bg-[#0d1d36] border border-amber-400/25 text-amber-300 hover:bg-[#142a4d] transition cursor-pointer"
+            aria-label="Pengumuman"
+          >
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span id="notifBadge" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-[#071224]"></span>
+          </button>
+
+          <!-- Tombol Pencarian -->
+          <button
+            type="button"
+            onclick="openSearchModal()"
+            class="p-2.5 rounded-xl bg-[#0d1d36] border border-amber-400/25 text-slate-200 hover:bg-[#142a4d] transition cursor-pointer"
+            aria-label="Cari"
+          >
+            <i data-lucide="search" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- BODY KONTEN -->
+      <main class="flex-1 px-4 pt-3 pb-24 space-y-4">
+
+        <!-- ===================================================== -->
+        <!-- TAB 1: BERANDA                                         -->
+        <!-- ===================================================== -->
+        <section id="tab-home" class="space-y-4">
+          <!-- Ticker Info Utama Otomatis Berganti -->
+          <div class="flex items-center gap-2 bg-[#0d1d36] border border-amber-400/25 rounded-xl px-2.5 py-2 overflow-hidden">
+            <span class="shrink-0 bg-[#a81c2c] text-white text-[10px] font-extrabold uppercase tracking-wider px-2 py-1 rounded-md">
+              INFO UTAMA
+            </span>
+            <div class="flex-1 min-w-0">
+              <p id="infoTickerText" class="text-xs text-amber-100 font-medium truncate ticker-fade">
+                🏆 Turnamen Bupati Cup Temanggung dimulai 12 Jan
+              </p>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="prevInfoTicker()" class="p-1 text-slate-400 hover:text-amber-300 cursor-pointer" aria-label="Info sebelumnya">
+                <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+              </button>
+              <button type="button" onclick="nextInfoTicker()" class="p-1 text-slate-400 hover:text-amber-300 cursor-pointer" aria-label="Info berikutnya">
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Hero Card Jadwal Terdekat -->
+          <div class="relative rounded-2xl overflow-hidden hero-court-bg gold-glow-card p-4 sm:p-5">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[11px] font-bold tracking-[0.16em] uppercase text-amber-300">
+                JADWAL TERDEKAT
+              </span>
+              <span id="heroBadge" class="bg-[#a81c2c] text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md">
+                LIVE / MENDATANG
+              </span>
+            </div>
+
+            <h3 id="heroTitle" class="font-display text-xl sm:text-2xl font-extrabold text-white leading-snug max-w-[85%]">
+              Jadwal Latihan &amp; Pertandingan Berikutnya
+            </h3>
+
+            <div class="mt-3 space-y-1.5 text-xs text-slate-200">
+              <div class="flex items-center gap-2">
+                <i data-lucide="calendar" class="w-3.5 h-3.5 text-amber-300 shrink-0"></i>
+                <span id="heroDateTime" class="font-semibold">Sabtu, 16 Jan &nbsp;|&nbsp; 16:00 WIB</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-300 shrink-0"></i>
+                <span id="heroLocation" class="text-slate-300">GOR Bambu Runcing, Temanggung</span>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-amber-400/20 flex items-center justify-between gap-2">
+              <span id="heroSubtitle" class="text-xs font-medium text-slate-200 truncate">
+                Latihan Rutin &amp; Sparring Internal
+              </span>
+              <button
+                type="button"
+                onclick="switchTab('schedule')"
+                class="shrink-0 gold-btn text-xs font-extrabold px-3.5 py-2 rounded-xl flex items-center gap-1 cursor-pointer"
+              >
+                <span>Lihat Detail</span>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Menu Utama (Grid 2x2 Mirip Referensi) -->
+          <div>
+            <div class="flex items-center justify-between mb-2.5">
+              <h3 class="text-xs font-bold tracking-[0.16em] uppercase text-amber-200/90">
+                MENU UTAMA
+              </h3>
+              <button type="button" onclick="switchTab('menus')" class="text-[11px] text-amber-300 hover:underline font-medium cursor-pointer">
+                Semua Menu →
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <button type="button" onclick="switchTab('progja')" class="gold-glow-card rounded-2xl p-4 flex flex-col items-center text-center hover:brightness-110 transition cursor-pointer">
+                <div class="w-12 h-12 rounded-2xl bg-amber-400/15 border border-amber-400/40 flex items-center justify-center text-amber-300 mb-2.5">
+                  <i data-lucide="clipboard-list" class="w-6 h-6"></i>
+                </div>
+                <span class="font-display font-bold text-sm text-white">Program Kerja</span>
+                <span class="text-[11px] text-slate-300/80 mt-0.5">Agenda &amp; Target Klub</span>
+              </button>
+
+              <button type="button" onclick="switchTab('donate')" class="relative gold-glow-card rounded-2xl p-4 flex flex-col items-center text-center hover:brightness-110 transition cursor-pointer">
+                <span class="absolute top-2.5 right-2.5 bg-[#a81c2c] text-white text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded">
+                  DUKUNG
+                </span>
+                <div class="w-12 h-12 rounded-2xl bg-amber-400/15 border border-amber-400/40 flex items-center justify-center text-amber-300 mb-2.5">
+                  <i data-lucide="wallet" class="w-6 h-6"></i>
+                </div>
+                <span class="font-display font-bold text-sm text-white">Donasi &amp; QRIS</span>
+                <span class="text-[11px] text-slate-300/80 mt-0.5">Kontribusi &amp; Pembayaran</span>
+              </button>
+
+              <button type="button" onclick="switchTab('chat')" class="gold-glow-card rounded-2xl p-4 flex flex-col items-center text-center hover:brightness-110 transition cursor-pointer">
+                <div class="w-12 h-12 rounded-2xl bg-amber-400/15 border border-amber-400/40 flex items-center justify-center text-amber-300 mb-2.5">
+                  <i data-lucide="message-square-text" class="w-6 h-6"></i>
+                </div>
+                <span class="font-display font-bold text-sm text-white">Chat Publik</span>
+                <span class="text-[11px] text-slate-300/80 mt-0.5">Komunitas &amp; Diskusi</span>
+              </button>
+
+              <button type="button" onclick="switchTab('profile')" class="gold-glow-card rounded-2xl p-4 flex flex-col items-center text-center hover:brightness-110 transition cursor-pointer">
+                <div class="w-12 h-12 rounded-2xl bg-amber-400/15 border border-amber-400/40 flex items-center justify-center text-amber-300 mb-2.5">
+                  <i data-lucide="id-card" class="w-6 h-6"></i>
+                </div>
+                <span class="font-display font-bold text-sm text-white">Profil &amp; Roster</span>
+                <span class="text-[11px] text-slate-300/80 mt-0.5">Visi Misi &amp; Pemain</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Kabar Terbaru Preview -->
+          <div onclick="switchTab('gallery')" class="gold-glow-card rounded-2xl p-3.5 flex items-center gap-3 cursor-pointer hover:brightness-110 transition">
+            <div class="flex-1 min-w-0">
+              <p class="text-[11px] font-bold text-amber-300 uppercase tracking-wider">Kabar Terbaru</p>
+              <h4 id="latestNewsTitle" class="font-display font-bold text-sm text-white truncate mt-0.5">
+                Pendaftaran Diklat Pemuda HIPORTAL Kalipan
+              </h4>
+              <p id="latestNewsMeta" class="text-[11px] text-slate-300/80 truncate mt-0.5">
+                Dokumentasi &amp; Foto Kegiatan Terbaru
+              </p>
+            </div>
+            <img
+              id="latestNewsThumb"
+              src="https://placehold.co/120x90/13294a/f3cf7a?text=Foto"
+              onerror="this.src='https://placehold.co/120x90/13294a/f3cf7a?text=Foto'"
+              alt="Kabar Terbaru"
+              class="w-16 h-12 rounded-xl object-cover border border-amber-400/40 shrink-0"
+            />
+          </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- TAB 2: PUSAT MENU TERTATA                             -->
+        <!-- ===================================================== -->
+        <section id="tab-menus" class="hidden space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-lg text-white">Semua Menu</h3>
+            <span class="text-xs text-amber-300/80">Terstruktur</span>
+          </div>
+
+          <div class="space-y-2.5">
+            <button type="button" onclick="switchTab('info')" class="w-full gold-glow-card rounded-2xl p-3.5 flex items-center justify-between text-left cursor-pointer">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-400/15 flex items-center justify-center text-amber-300"><i data-lucide="newspaper" class="w-5 h-5"></i></div>
+                <div>
+                  <p class="font-bold text-sm text-white">Menu Informasi</p>
+                  <p class="text-xs text-slate-300/80">Info berjalan otomatis &amp; ringkasan klub</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-amber-300"></i>
+            </button>
+
+            <button type="button" onclick="switchTab('announcements')" class="w-full gold-glow-card rounded-2xl p-3.5 flex items-center justify-between text-left cursor-pointer">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-rose-500/20 flex items-center justify-center text-rose-300"><i data-lucide="megaphone" class="w-5 h-5"></i></div>
+                <div>
+                  <p class="font-bold text-sm text-white">Papan Pengumuman (OneSignal)</p>
+                  <p class="text-xs text-slate-300/80">Notifikasi penting &amp; push broadcast</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-amber-300"></i>
+            </button>
+
+            <button type="button" onclick="switchTab('profile')" class="w-full gold-glow-card rounded-2xl p-3.5 flex items-center justify-between text-left cursor-pointer">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-400/15 flex items-center justify-center text-amber-300"><i data-lucide="target" class="w-5 h-5"></i></div>
+                <div>
+                  <p class="font-bold text-sm text-white">Profil, Visi &amp; Misi</p>
+                  <p class="text-xs text-slate-300/80">Identitas klub, arah gerak &amp; daftar pemain</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-amber-300"></i>
+            </button>
+
+            <button type="button" onclick="switchTab('progja')" class="w-full gold-glow-card rounded-2xl p-3.5 flex items-center justify-between text-left cursor-pointer">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-400/15 flex items-center justify-center text-amber-300"><i data-lucide="clipboard-check" class="w-5 h-5"></i></div>
+                <div>
+                  <p class="font-bold text-sm text-white">Program Kerja</p>
+                  <p class="text-xs text-slate-300/80">Target tahunan &amp; status pelaksanaan</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-amber-300"></i>
+            </button>
+
+            <button type="button" onclick="switchTab('gallery')" class="w-full gold-glow-card rounded-2xl p-3.5 flex items-center justify-between text-left cursor-pointer">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-400/15 flex items-center justify-center text-amber-300"><i data-lucide="images" class="w-5 h-5"></i></div>
+                <div>
+                  <p class="font-bold text-sm text-white">Foto Kegiatan</p>
+                  <p class="text-xs text-slate-300/80">Galeri dokumentasi Cloudinary</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-amber-300"></i>
+            </button>
+
+            <button type="button" onclick="switchTab('donate')" class="w-full gold-glow-card rounded-2xl p-3.5 flex items-center justify-between text-left cursor-pointer">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-400/15 flex items-center justify-center text-amber-300"><i data-lucide="qr-code" class="w-5 h-5"></i></div>
+                <div>
+                  <p class="font-bold text-sm text-white">Donasi &amp; QRIS</p>
+                  <p class="text-xs text-slate-300/80">Scan QRIS &amp; konfirmasi dukungan</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-amber-300"></i>
+            </button>
+
+            <button type="button" onclick="switchTab('chat')" class="w-full gold-glow-card rounded-2xl p-3.5 flex items-center justify-between text-left cursor-pointer">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-400/15 flex items-center justify-center text-amber-300"><i data-lucide="messages-square" class="w-5 h-5"></i></div>
+                <div>
+                  <p class="font-bold text-sm text-white">Chat Publik (Firebase)</p>
+                  <p class="text-xs text-slate-300/80">Ruang diskusi real-time anggota</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-amber-300"></i>
+            </button>
+          </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- TAB 3: MENU INFORMASI                                 -->
+        <!-- ===================================================== -->
+        <section id="tab-info" class="hidden space-y-3">
+          <h3 class="font-display font-bold text-lg text-white">Menu Informasi</h3>
+          <p class="text-xs text-slate-300">Informasi singkat yang berputar otomatis setiap beberapa detik di beranda.</p>
+          <div id="infoListContainer" class="space-y-2.5"></div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- TAB 4: PAPAN PENGUMUMAN (ONESIGNAL)                   -->
+        <!-- ===================================================== -->
+        <section id="tab-announcements" class="hidden space-y-3">
+          <div class="gold-glow-card rounded-2xl p-4 flex items-center justify-between gap-3">
+            <div>
+              <h3 class="font-display font-bold text-base text-white">Papan Pengumuman</h3>
+              <p class="text-xs text-slate-300 mt-0.5">Terhubung notifikasi OneSignal</p>
+            </div>
+            <button
+              id="btnEnableOneSignal"
+              type="button"
+              onclick="requestOneSignalPermission()"
+              class="gold-btn text-xs font-extrabold px-3.5 py-2 rounded-xl cursor-pointer shrink-0"
+            >
+              Aktifkan Notif
+            </button>
+          </div>
+          <div id="announcementsContainer" class="space-y-2.5"></div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- TAB 5: PROFIL, VISI MISI & ROSTER                      -->
+        <!-- ===================================================== -->
+        <section id="tab-profile" class="hidden space-y-3">
+          <div class="gold-glow-card rounded-2xl p-4 flex items-center gap-3.5">
+            <img
+              id="profilePhoto"
+              src="https://placehold.co/160x160/0d1d36/f3cf7a?text=Profil"
+              onerror="this.src='https://placehold.co/160x160/0d1d36/f3cf7a?text=Profil'"
+              alt="Foto Profil Klub"
+              class="w-16 h-16 rounded-2xl object-cover border border-amber-400/60 shrink-0"
+            />
+            <div>
+              <h3 id="profileName" class="font-display font-extrabold text-base text-white">HIPORTAL Volleyball Club</h3>
+              <p id="profileAddress" class="text-xs text-slate-300 mt-0.5">Kalipan, Temanggung, Jawa Tengah</p>
+            </div>
+          </div>
+
+          <div class="gold-glow-card rounded-2xl p-4 space-y-2">
+            <h4 class="font-display font-bold text-sm text-amber-300 uppercase tracking-wider">Visi</h4>
+            <p id="visionText" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+          </div>
+
+          <div class="gold-glow-card rounded-2xl p-4 space-y-2">
+            <h4 class="font-display font-bold text-sm text-amber-300 uppercase tracking-wider">Misi</h4>
+            <ul id="missionList" class="space-y-1.5 text-xs sm:text-sm text-slate-200 list-disc list-inside"></ul>
+          </div>
+
+          <div class="gold-glow-card rounded-2xl p-4 space-y-2.5">
+            <h4 class="font-display font-bold text-sm text-amber-300 uppercase tracking-wider">Data Pemain / Roster</h4>
+            <div id="rosterContainer" class="grid grid-cols-1 gap-2"></div>
+          </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- TAB 6: PROGRAM KERJA                                  -->
+        <!-- ===================================================== -->
+        <section id="tab-progja" class="hidden space-y-3">
+          <h3 class="font-display font-bold text-lg text-white">Program Kerja</h3>
+          <div id="progjaContainer" class="space-y-2.5"></div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- TAB 7: FOTO KEGIATAN (GALERI)                         -->
+        <!-- ===================================================== -->
+        <section id="tab-gallery" class="hidden space-y-3">
+          <h3 class="font-display font-bold text-lg text-white">Foto Kegiatan</h3>
+          <div id="galleryContainer" class="grid grid-cols-1 gap-3"></div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- TAB 8: JADWAL                                         -->
+        <!-- ===================================================== -->
+        <section id="tab-schedule" class="hidden space-y-3">
+          <h3 class="font-display font-bold text-lg text-white">Jadwal Latihan &amp; Pertandingan</h3>
+          <div id="scheduleContainer" class="space-y-2.5"></div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- TAB 9: DONASI & QRIS                                  -->
+        <!-- ===================================================== -->
+        <section id="tab-donate" class="hidden space-y-3">
+          <h3 class="font-display font-bold text-lg text-white">Donasi &amp; QRIS</h3>
+          <div class="gold-glow-card rounded-2xl p-4 flex flex-col items-center text-center">
+            <p class="text-xs text-amber-300 font-bold uppercase tracking-wider mb-2">Scan QRIS Resmi Klub</p>
+            <img
+              id="qrisImage"
+              src="https://placehold.co/320x320/ffffff/071224?text=QRIS+HIPORTAL"
+              onerror="this.src='https://placehold.co/320x320/ffffff/071224?text=QRIS+HIPORTAL'"
+              alt="QRIS Donasi"
+              class="w-56 h-56 rounded-2xl object-contain bg-white p-2 border-2 border-amber-400/70"
+            />
+            <p id="qrisMerchant" class="mt-3 font-display font-bold text-sm text-white">HIPORTAL KALIPAN</p>
+            <p id="qrisNote" class="text-xs text-slate-300 mt-1">Dukungan Anda membantu pengadaan bola, net, dan pembinaan atlet.</p>
+          </div>
+
+          <form onsubmit="submitDonationConfirm(event)" class="gold-glow-card rounded-2xl p-4 space-y-3">
+            <h4 class="font-display font-bold text-sm text-amber-300">Konfirmasi Donasi</h4>
+            <input id="donorName" type="text" required placeholder="Nama Donatur" class="w-full bg-[#071224] border border-amber-400/25 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400" />
+            <input id="donorAmount" type="number" required min="1000" placeholder="Nominal (Rp)" class="w-full bg-[#071224] border border-amber-400/25 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400" />
+            <button type="submit" class="w-full gold-btn font-display font-bold text-sm py-3 rounded-xl cursor-pointer">
+              Kirim Konfirmasi
+            </button>
+          </form>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- TAB 10: CHAT PUBLIK (FIREBASE)                        -->
+        <!-- ===================================================== -->
+        <section id="tab-chat" class="hidden space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-display font-bold text-lg text-white">Chat Publik</h3>
+              <p id="chatSyncLabel" class="text-[11px] text-amber-300/80">Sinkronisasi real-time</p>
+            </div>
+          </div>
+
+          <div id="chatMessages" class="gold-glow-card rounded-2xl p-3.5 h-80 overflow-y-auto space-y-2.5"></div>
+
+          <form onsubmit="sendChatMessage(event)" class="gold-glow-card rounded-2xl p-3 space-y-2">
+            <input
+              id="chatSender"
+              type="text"
+              maxlength="30"
+              placeholder="Nama Anda (contoh: Budi)"
+              class="w-full bg-[#071224] border border-amber-400/25 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400"
+            />
+            <div class="flex gap-2">
+              <input
+                id="chatInput"
+                type="text"
+                required
+                maxlength="300"
+                placeholder="Tulis pesan untuk publik..."
+                class="flex-1 bg-[#071224] border border-amber-400/25 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400"
+              />
+              <button type="submit" class="gold-btn px-4 rounded-xl flex items-center justify-center cursor-pointer" aria-label="Kirim">
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- TAB 11: MENU EDITOR TERSEMBUNYI (PASSWORD: 2026)      -->
+        <!-- ===================================================== -->
+        <section id="tab-editor" class="hidden space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-display font-bold text-lg text-amber-300">Menu Editor</h3>
+              <p class="text-xs text-slate-300">Kelola semua konten, Cloudinary, Firebase &amp; OneSignal</p>
+            </div>
+            <button type="button" onclick="lockEditor()" class="px-3 py-1.5 rounded-xl bg-rose-600/20 border border-rose-500/40 text-rose-200 text-xs font-bold cursor-pointer">
+              Kunci
+            </button>
+          </div>
+
+          <!-- Editor Sub-tabs -->
+          <div class="flex gap-1.5 overflow-x-auto pb-1">
+            <button type="button" onclick="switchEditorTab('ed-brand')" class="ed-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-400 text-[#071224] shrink-0 cursor-pointer">Profil &amp; Media</button>
+            <button type="button" onclick="switchEditorTab('ed-info')" class="ed-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#0d1d36] text-slate-200 border border-amber-400/20 shrink-0 cursor-pointer">Info &amp; Jadwal</button>
+            <button type="button" onclick="switchEditorTab('ed-progja')" class="ed-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#0d1d36] text-slate-200 border border-amber-400/20 shrink-0 cursor-pointer">Progja &amp; Galeri</button>
+            <button type="button" onclick="switchEditorTab('ed-roster')" class="ed-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#0d1d36] text-slate-200 border border-amber-400/20 shrink-0 cursor-pointer">Pemain &amp; Roster</button>
+            <button type="button" onclick="switchEditorTab('ed-notif')" class="ed-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#0d1d36] text-slate-200 border border-amber-400/20 shrink-0 cursor-pointer">Pengumuman</button>
+            <button type="button" onclick="switchEditorTab('ed-donate')" class="ed-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#0d1d36] text-slate-200 border border-amber-400/20 shrink-0 cursor-pointer">Donasi</button>
+            <button type="button" onclick="switchEditorTab('ed-cloud')" class="ed-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#0d1d36] text-slate-200 border border-amber-400/20 shrink-0 cursor-pointer">Firebase &amp; OneSignal</button>
+          </div>
+
+          <!-- ED-BRAND -->
+          <div id="ed-brand" class="ed-panel gold-glow-card rounded-2xl p-4 space-y-3">
+            <h4 class="font-display font-bold text-sm text-amber-300">Identitas &amp; Link Direct Cloudinary</h4>
+            <label class="block text-xs text-slate-300">Nama Klub
+              <input id="edClubName" type="text" class="mt-1 w-full bg-[#071224] border border-amber-400/25 rounded-xl px-3 py-2 text-sm text-white" />
+            </label>
+            <label class="block text-xs text-slate-300">Sub-judul
+              <input id="edClubSub" type="text" class="mt-1 w-full bg-[#071224] border border-amber-400/25 rounded-xl px-3 py-2 text-sm text-white" />
+            </label>
+            <label class="block text-xs text-slate-300">URL Logo (Cloudinary Direct Link)
+              <input id="edLogoUrl" type="url" placeholder="https://res.cloudinary.com/..." class="mt-1 w-full bg-[#071224] border border-amber-400/25 rounded-xl px-3 py-2 text-sm text-white" />
+            </label>
+            <label class="block text-xs text-slate-300">URL Foto Profil (Cloudinary Direct Link)
+              <input id="edProfileUrl" type="url" placeholder="https://res.cloudinary.com/..." class="mt-1 w-full bg-[#071224] border border-amber-400/25 rounded-xl px-3 py-2 text-sm text-white" />
+            </label>
+            <label class="block text-xs text-slate-300">URL QRIS (Cloudinary Direct Link)
+              <input id="edQrisUrl" type="url" placeholder="https://res.cloudinary.com/..." class="mt-1 w-full bg-[#071224] border border-amber-400/25 rounded-xl px-3 py-2 text-sm text-white" />
+            </label>
+            <label class="block text-xs text-slate-300">Visi
+              <textarea id="edVision" rows="2" class="mt-1 w-full bg-[#071224] border border-amber-400/25 rounded-xl px-3 py-2 text-sm text-white"></textarea>
+            </label>
+            <label class="block text-xs text-slate-300">Misi (1 baris = 1 misi)
+              <textarea id="edMission" rows="3" class="mt-1 w-full bg-[#071224] border border-amber-400/25 rounded-xl px-3 py-2 text-sm text-white"></textarea>
+            </label>
+            <button type="button" onclick="saveBrandFromEditor()" class="w-full gold-btn font-display font-bold text-sm py-3 rounded-xl cursor-pointer">
+              Simpan Profil &amp; Media
+            </button>
+          </div>
+
+          <!-- ED-INFO -->
+          <div id="ed-info" class="ed-panel hidden gold-glow-card rounded-2xl p-4 space-y-3">
+            <h4 class="font-display font-bold text-sm text-amber-300">Info Otomatis &amp; Jadwal Utama</h4>
+            <label class="block text-xs text-slate-300">Daftar Info Berjalan (1 baris = 1 info)
+              <textarea id="edInfos" rows="4" class="mt-1 w-full bg-[#071224] border border-amber-400/25 rounded-xl px-3 py-2 text-sm text-white"></textarea>
+            </label>
+            <label class="block text-xs text-slate-300">Judul Jadwal Terdekat
+              <input id="edHeroTitle" type="text" class="mt-1 w-full bg-[#071224] border border-amber-400/25 rounded-xl px-3 py-2 text-sm text-white" />
+            </label>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="block text-xs text-slate-300">Tanggal &amp; Jam
+                <input id="edHeroDate" type="text" class="mt-1 w-full bg-[#071224] border border-amber-400/25 rounded-xl px-3 py-2 text-sm text-white" />
+              </label>
+              <label class="block text-xs text-slate-300">Lokasi
+                <input id="edHeroLoc" type="text" class="mt-1 w-full bg-[#071224] border border-amber-400/25 rounded-xl px-3 py-2 text-sm text-white" />
+              </label>
+            </div>
+            <button type="button" onclick="saveInfoScheduleFromEditor()" class="w-full gold-btn font-display font-bold text-sm py-3 rounded-xl cursor-pointer">
+              Simpan Info &amp; Jadwal
+            </button>
+          </div>
+
+          <!-- ED-PROGJA -->
+          <div id="ed-progja" class="ed-panel hidden gold-glow-card rounded-2xl p-4 space-y-4">
+            <div class="space-y-2">
+              <h4 class="font-display font-bold text-sm text-amber-300">Tambah Program Kerja</h4>
+              <input id="edProgjaTitle" type="text" placeholder="Judul Program Kerja" class="w-full bg-[#071224] border border-amber-400/25 rounded-xl px-3 py-2 text-sm text-white" />
+              <input id="edProgjaStatus" type="text" placeholder="Status (contoh: Berjalan / Terjadwal)" class="w-full bg-[#071224] border border-amber-400/25 rounded-xl px-3 py-2 text-sm text-white" />
+              <button type="button" onclick="addProgjaItem()" class="w-full gold-btn font-display font-bold text-xs py-2.5 rounded-xl cursor-pointer">+ Tambah Progja</button>
+              <div id="edProgjaList" class="space-y-2 pt-2"></div>
+            </div>
+
+            <div class="border-t border-amber-400/20 pt-3 space-y-2">
+              <h4 class="font-display font-bold text-sm text-amber-300">Tambah Foto Kegiatan (Cloudinary)</h4>
+              <input id="edGalleryTitle" type="text" placeholder="Judul Kegiatan" class="w-full bg-[#071224] border border-amber-400/25 rounded-xl px-3 py-2 text-sm text-white" />
+              <input id="edGalleryUrl" type="url" placeholder="https://res.cloudinary.com/..." class="w-full bg-[#071224] border border-amber-400/25 rounded-xl px-3 py-2 text-sm text-white" />
+              <button type="button" onclick="addGalleryItem()" class="w-full gold-btn font-display font-bold text-xs py-2.5 rounded-xl cursor-pointer">+ Tambah Foto</button>
+            </div>
+          </div>
+
+          <!-- ED-ROSTER (Tanpa Batas Anggota, Edit & Hapus) -->
+          <div id="ed-roster" class="ed-panel hidden gold-glow-card rounded-2xl p-4 space-y-3">
+            <h4 class="font-display font-bold text-sm text-amber-300">Kelola Pemain &amp; Roster (Tanpa Batas)</h4>
+            <div class="grid grid-cols-1 gap-2">
+              <input id="edRosterName" type="text" placeholder="Nama Pemain" class="w-full bg-[#071224] border border-amber-400/25 rounded-xl px-3 py-2 text-sm text-white" />
+              <div class="grid grid-cols-2 gap-2">
+                <input id="edRosterRole" type="text" placeholder="Posisi / Peran" class="w-full bg-[#071224] border border-amber-400/25 rounded-xl px-3 py-2 text-sm text-white" />
+                <input id="edRosterNum" type="text" placeholder="No. Punggung (cth: #09)" class="w-full bg-[#071224] border border-amber-400/25 rounded-xl px-3 py-2 text-sm text-white" />
+              </div>
+              <button type="button" onclick="addRosterItem()" class="w-full gold-btn font-display font-bold text-xs py-2.5 rounded-xl cursor-pointer">+ Tambah Pemain</button>
+            </div>
+            <div id="edRosterList" class="space-y-2 pt-1"></div>
+          </div>
+
+          <!-- ED-NOTIF -->
+          <div id="ed-notif" class="ed-panel hidden gold-glow-card rounded-2xl p-4 space-y-3">
+            <h4 class="font-display font-bold text-sm text-amber-300">Terbitkan Pengumuman &amp; Kirim OneSignal</h4>
+            <input id="edAnnTitle" type="text" placeholder="Judul Pengumuman" class="w-full bg-[#071224] border border-amber-400/25 rounded-xl px-3 py-2 text-sm text-white" />
+            <textarea id="edAnnBody" rows="3" placeholder="Isi pengumuman penting..." class="w-full bg-[#071224] border border-amber-400/25 rounded-xl px-3 py-2 text-sm text-white"></textarea>
+            <button type="button" onclick="publishAnnouncement()" class="w-full gold-btn font-display font-bold text-sm py-3 rounded-xl cursor-pointer">
+              Publikasikan &amp; Kirim Notifikasi
+            </button>
+            <div id="edAnnList" class="space-y-2 pt-2 border-t border-amber-400/20"></div>
+          </div>
+
+          <!-- ED-DONATE (Tambah Manual & Hapus Informasi Donasi) -->
+          <div id="ed-donate" class="ed-panel hidden gold-glow-card rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="font-display font-bold text-sm text-amber-300">Kelola Informasi &amp; Konfirmasi Donasi</h4>
+              <button type="button" onclick="refreshDonationQueue()" class="px-2.5 py-1.5 rounded-xl bg-amber-400/15 border border-amber-400/40 text-amber-200 text-[11px] font-bold flex items-center gap-1 cursor-pointer">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                <span>Refresh Data</span>
+              </button>
+            </div>
+            <div id="edPendingBadge" class="text-[11px] text-amber-200 bg-amber-400/10 border border-amber-400/25 rounded-xl px-3 py-2">
+              Menunggu konfirmasi: 0 data
+            </div>
+            <input id="edDonorName" type="text" placeholder="Nama Donatur (Manual)" class="w-full bg-[#071224] border border-amber-400/25 rounded-xl px-3 py-2 text-sm text-white" />
+            <input id="edDonorAmount" type="number" min="1000" placeholder="Nominal (Rp)" class="w-full bg-[#071224] border border-amber-400/25 rounded-xl px-3 py-2 text-sm text-white" />
+            <label class="flex items-center gap-2 text-xs text-slate-200 cursor-pointer">
+              <input id="edDonorPushBell" type="checkbox" checked class="accent-amber-400" />
+              <span>Tampilkan juga di papan lonceng pengumuman</span>
+            </label>
+            <button type="button" onclick="addManualDonation()" class="w-full gold-btn font-display font-bold text-xs py-2.5 rounded-xl cursor-pointer">
+              + Tambah Info Donasi Manual
+            </button>
+            <div id="edDonationList" class="space-y-2 pt-2 border-t border-amber-400/20"></div>
+          </div>
+
+          <!-- ED-CLOUD -->
+          <div id="ed-cloud" class="ed-panel hidden gold-glow-card rounded-2xl p-4 space-y-3">
+            <h4 class="font-display font-bold text-sm text-amber-300">Konfigurasi Firebase &amp; OneSignal</h4>
+            <label class="block text-xs text-slate-300">Firebase Config (JSON)
+              <textarea id="edFirebaseJson" rows="5" placeholder='{"apiKey":"...","projectId":"..."}' class="mt-1 w-full bg-[#071224] border border-amber-400/25 rounded-xl px-3 py-2 text-xs text-white font-mono"></textarea>
+            </label>
+            <label class="block text-xs text-slate-300">OneSignal App ID
+              <input id="edOneSignalId" type="text" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" class="mt-1 w-full bg-[#071224] border border-amber-400/25 rounded-xl px-3 py-2 text-sm text-white" />
+            </label>
+            <button type="button" onclick="saveCloudConfig()" class="w-full gold-btn font-display font-bold text-sm py-3 rounded-xl cursor-pointer">
+              Simpan &amp; Hubungkan
+            </button>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- BOTTOM NAVIGATION (5 Menu Utama Mirip Referensi) -->
+      <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[460px] z-30 bg-[#081529]/95 backdrop-blur-md border-t border-amber-400/20 px-2 pt-1.5 safe-bottom">
+        <div class="grid grid-cols-5 gap-1">
+          <button type="button" data-nav="home" onclick="switchTab('home')" class="nav-item flex flex-col items-center py-1.5 rounded-xl text-amber-300 cursor-pointer">
+            <i data-lucide="home" class="w-5 h-5"></i>
+            <span class="text-[10px] font-bold mt-0.5">Beranda</span>
+            <span class="nav-dot w-1.5 h-1.5 rounded-full bg-amber-300 mt-0.5"></span>
+          </button>
+
+          <button type="button" data-nav="schedule" onclick="switchTab('schedule')" class="nav-item flex flex-col items-center py-1.5 rounded-xl text-slate-400 cursor-pointer">
+            <i data-lucide="calendar-days" class="w-5 h-5"></i>
+            <span class="text-[10px] font-semibold mt-0.5">Jadwal</span>
+            <span class="nav-dot w-1.5 h-1.5 rounded-full bg-transparent mt-0.5"></span>
+          </button>
+
+          <button type="button" data-nav="donate" onclick="switchTab('donate')" class="nav-item flex flex-col items-center py-1.5 rounded-xl text-slate-400 cursor-pointer">
+            <i data-lucide="qr-code" class="w-5 h-5"></i>
+            <span class="text-[10px] font-semibold mt-0.5">Donasi</span>
+            <span class="nav-dot w-1.5 h-1.5 rounded-full bg-transparent mt-0.5"></span>
+          </button>
+
+          <button type="button" data-nav="chat" onclick="switchTab('chat')" class="nav-item flex flex-col items-center py-1.5 rounded-xl text-slate-400 cursor-pointer">
+            <i data-lucide="message-square" class="w-5 h-5"></i>
+            <span class="text-[10px] font-semibold mt-0.5">Chat</span>
+            <span class="nav-dot w-1.5 h-1.5 rounded-full bg-transparent mt-0.5"></span>
+          </button>
+
+          <!-- Tombol Admin / Editor Tersembunyi (Password: 2026) -->
+          <button type="button" data-nav="editor" onclick="openEditorGate()" class="nav-item flex flex-col items-center py-1.5 rounded-xl text-slate-400 cursor-pointer">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+            <span class="text-[10px] font-semibold mt-0.5">Admin</span>
+            <span class="nav-dot w-1.5 h-1.5 rounded-full bg-transparent mt-0.5"></span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL PASSWORD EDITOR (2026)                              -->
+  <!-- ========================================================= -->
+  <div id="passwordModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm gold-glow-card rounded-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-bold text-base text-amber-300">Akses Menu Editor</h3>
+        <button type="button" onclick="closePasswordModal()" class="text-slate-400 hover:text-white cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p class="text-xs text-slate-300">Masukkan password editor untuk membuka pengaturan konten.</p>
+      <form onsubmit="verifyEditorPassword(event)" class="space-y-3">
+        <input
+          id="editorPassInput"
+          type="password"
+          required
+          placeholder="Password Editor"
+          class="w-full bg-[#071224] border border-amber-400/35 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400"
+        />
+        <p id="editorPassError" class="hidden text-xs text-rose-400 font-medium">Password salah.</p>
+        <button type="submit" class="w-full gold-btn font-display font-bold text-sm py-3 rounded-xl cursor-pointer">
+          Masuk Editor
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL PENCARIAN                                           -->
+  <!-- ========================================================= -->
+  <div id="searchModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-start justify-center p-4 pt-16">
+    <div class="w-full max-w-md gold-glow-card rounded-2xl p-4 space-y-3">
+      <div class="flex items-center gap-2">
+        <i data-lucide="search" class="w-4 h-4 text-amber-300"></i>
+        <input id="searchInput" oninput="runSearch()" type="text" placeholder="Cari jadwal, progja, pengumuman..." class="flex-1 bg-transparent text-sm text-white focus:outline-none" />
+        <button type="button" onclick="closeSearchModal()" class="text-slate-400 hover:text-white cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="searchResults" class="max-h-64 overflow-y-auto space-y-2 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div id="toastBox" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-[#122645] border border-amber-400/60 text-amber-100 text-xs font-semibold px-4 py-2.5 rounded-xl shadow-2xl"></div>
+
+  <!-- ========================================================= -->
+  <!-- LOGIKA APLIKASI + FIREBASE & ONESIGNAL                    -->
+  <!-- ========================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore, collection, addDoc, onSnapshot, query, limit, doc, setDoc
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const EDITOR_PASSWORD = "2026";
+    const STORAGE_KEY = "hiportal_state_v1";
+
+    const DEFAULT_STATE = {
+      clubName: "HIPORTAL",
+      clubSub: "VOLLEYBALL CLUB • KALIPAN",
+      tagline: "Informasi jadwal, program kerja, galeri kegiatan, donasi QRIS, pengumuman, dan diskusi komunitas dalam satu genggaman.",
+      logoUrl: "https://placehold.co/220x220/0d1d36/f3cf7a?text=HIPORTAL",
+      profileUrl: "https://placehold.co/160x160/0d1d36/f3cf7a?text=Profil",
+      qrisUrl: "https://placehold.co/320x320/ffffff/071224?text=QRIS+HIPORTAL",
+      qrisMerchant: "HIPORTAL KALIPAN",
+      qrisNote: "Dukungan Anda membantu pengadaan bola, net, dan pembinaan atlet.",
+      address: "Kalipan, Temanggung, Jawa Tengah",
+      vision: "Menjadi wadah pembinaan bola voli pemuda yang solid, berprestasi, dan berkarakter di tingkat daerah maupun nasional.",
+      missions: [
+        "Menyelenggarakan latihan rutin dan pembinaan usia dini secara terukur.",
+        "Memperkuat solidaritas anggota melalui kegiatan sosial dan turnamen.",
+        "Mengelola administrasi dan keuangan klub secara transparan."
+      ],
+      infos: [
+        "🏆 Turnamen Bupati Cup Temanggung dimulai 12 Jan",
+        "🏐 Latihan Rutin: Selasa & Kamis 16:00 WIB",
+        "✨ Selamat bergabung para atlet baru HIPORTAL!"
+      ],
+      hero: {
+        badge: "LIVE / MENDATANG",
+        title: "Jadwal Latihan & Pertandingan Berikutnya",
+        dateTime: "Sabtu, 16 Jan  |  16:00 WIB",
+        location: "GOR Bambu Runcing, Temanggung",
+        subtitle: "Latihan Rutin & Sparring Internal"
+      },
+      schedules: [
+        { title: "Latihan Rutin & Teknik Dasar", date: "Selasa, 12 Jan • 16:00 WIB", place: "Lapangan Kalipan" },
+        { title: "Sparring Internal & Evaluasi", date: "Kamis, 14 Jan • 16:00 WIB", place: "Lapangan Kalipan" },
+        { title: "Pertandingan Persahabatan", date: "Sabtu, 16 Jan • 16:00 WIB", place: "GOR Bambu Runcing, Temanggung" }
+      ],
+      progja: [
+        { title: "Diklat Pemuda & Seleksi Atlet Baru", status: "Berjalan" },
+        { title: "Pengadaan Net & Bola Standar Turnamen", status: "Target Q1" },
+        { title: "Turnamen Persahabatan Antar Desa", status: "Terjadwal" }
+      ],
+      gallery: [
+        {
+          title: "Pendaftaran Diklat Pemuda HIPORTAL Kalipan",
+          date: "Dokumentasi Klub",
+          url: "https://placehold.co/600x360/13294a/f3cf7a?text=Diklat+Pemuda+HIPORTAL"
+        },
+        {
+          title: "Latihan Fisik & Kekompakan Tim",
+          date: "Kalipan Arena",
+          url: "https://placehold.co/600x360/0d1d36/f3cf7a?text=Latihan+Tim+HIPORTAL"
+        }
+      ],
+      roster: [
+        { name: "Raka Pratama", role: "Kapten / Outside Hitter", num: "#07" },
+        { name: "Dimas Saputra", role: "Setter / Tosser", num: "#12" },
+        { name: "Fajar Nugroho", role: "Middle Blocker", num: "#04" }
+      ],
+      announcements: [
+        {
+          title: "Pemberitahuan Jadwal Latihan Tambahan",
+          body: "Seluruh atlet diharapkan hadir 15 menit sebelum sesi pemanasan dimulai.",
+          time: "Baru saja"
+        }
+      ],
+      donations: [],
+      pendingDonations: [],
+      chats: [
+        { sender: "Admin HIPORTAL", text: "Selamat datang di Chat Publik HIPORTAL Kalipan!", time: "09:00" }
+      ],
+      cloud: {
+        firebaseJson: "",
+        oneSignalAppId: ""
+      }
+    };
+
+    let state = loadState();
+    let tickerIdx = 0;
+    let editorUnlocked = false;
+    let fbDb = null;
+    let fbUnsubChat = null;
+    let fbUnsubState = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        return { ...structuredClone(DEFAULT_STATE), ...JSON.parse(raw) };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveLocalState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn("Gagal menyimpan state lokal:", e);
+      }
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      box.textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => box.classList.add("hidden"), 2600);
+    }
+
+    // Start Screen -> Masuk Aplikasi
+    document.getElementById("btnStartApp").addEventListener("click", () => {
+      document.getElementById("startScreen").classList.add("hidden");
+      document.getElementById("appShell").classList.remove("hidden");
+      renderAll();
+      initCloudIntegrations();
+    });
+
+    // Navigasi Tab
+    window.switchTab = function(tabName) {
+      document.querySelectorAll("main > section").forEach(sec => sec.classList.add("hidden"));
+      const target = document.getElementById("tab-" + tabName);
+      if (target) target.classList.remove("hidden");
+
+      document.querySelectorAll(".nav-item").forEach(btn => {
+        const isActive = btn.dataset.nav === tabName;
+        btn.classList.toggle("text-amber-300", isActive);
+        btn.classList.toggle("text-slate-400", !isActive);
+        const dot = btn.querySelector(".nav-dot");
+        if (dot) {
+          dot.classList.toggle("bg-amber-300", isActive);
+          dot.classList.toggle("bg-transparent", !isActive);
+        }
+      });
+
+      if (tabName === "announcements") {
+        document.getElementById("notifBadge").classList.add("hidden");
+      }
+      lucide.createIcons();
+    };
+
+    // Password Editor Gate
+    window.openEditorGate = function() {
+      if (editorUnlocked) {
+        populateEditorFields();
+        switchTab("editor");
+        return;
+      }
+      document.getElementById("editorPassInput").value = "";
+      document.getElementById("editorPassError").classList.add("hidden");
+      document.getElementById("passwordModal").classList.remove("hidden");
+      document.getElementById("editorPassInput").focus();
+    };
+
+    window.closePasswordModal = function() {
+      document.getElementById("passwordModal").classList.add("hidden");
+    };
+
+    window.verifyEditorPassword = function(e) {
+      e.preventDefault();
+      const val = document.getElementById("editorPassInput").value.trim();
+      if (val === EDITOR_PASSWORD) {
+        editorUnlocked = true;
+        closePasswordModal();
+        populateEditorFields();
+        switchTab("editor");
+        showToast("Menu Editor terbuka");
+      } else {
+        document.getElementById("editorPassError").classList.remove("hidden");
+      }
+    };
+
+    window.lockEditor = function() {
+      editorUnlocked = false;
+      switchTab("home");
+      showToast("Menu Editor dikunci");
+    };
+
+    window.switchEditorTab = function(panelId) {
+      document.querySelectorAll(".ed-panel").forEach(p => p.classList.add("hidden"));
+      document.getElementById(panelId).classList.remove("hidden");
+      document.querySelectorAll(".ed-tab-btn").forEach(btn => {
+        const active = btn.getAttribute("onclick").includes(panelId);
+        btn.classList.toggle("bg-amber-400", active);
+        btn.classList.toggle("text-[#071224]", active);
+        btn.classList.toggle("bg-[#0d1d36]", !active);
+        btn.classList.toggle("text-slate-200", !active);
+      });
+    };
+
+    // Ticker Otomatis Info
+    function updateTicker() {
+      const list = state.infos && state.infos.length ? state.infos : DEFAULT_STATE.infos;
+      const el = document.getElementById("infoTickerText");
+      el.classList.remove("ticker-fade");
+      void el.offsetWidth;
+      el.textContent = list[tickerIdx % list.length];
+      el.classList.add("ticker-fade");
+    }
+
+    window.nextInfoTicker = function() {
+      tickerIdx = (tickerIdx + 1) % Math.max(1, state.infos.length);
+      updateTicker();
+    };
+
+    window.prevInfoTicker = function() {
+      tickerIdx = (tickerIdx - 1 + Math.max(1, state.infos.length)) % Math.max(1, state.infos.length);
+      updateTicker();
+    };
+
+    setInterval(() => {
+      if (!document.getElementById("appShell").classList.contains("hidden")) {
+        window.nextInfoTicker();
+      }
+    }, 4500);
+
+    // Render Seluruh UI
+    function renderAll() {
+      document.getElementById("startClubName").textContent = state.clubName;
+      document.getElementById("startSubName").textContent = state.clubSub;
+      document.getElementById("startTagline").textContent = state.tagline;
+      document.getElementById("startLogo").src = state.logoUrl;
+
+      document.getElementById("headerTitle").textContent = state.clubName;
+      document.getElementById("headerSubtitle").textContent = state.clubSub;
+      document.getElementById("headerLogo").src = state.logoUrl;
+
+      document.getElementById("heroBadge").textContent = state.hero.badge;
+      document.getElementById("heroTitle").textContent = state.hero.title;
+      document.getElementById("heroDateTime").textContent = state.hero.dateTime;
+      document.getElementById("heroLocation").textContent = state.hero.location;
+      document.getElementById("heroSubtitle").textContent = state.hero.subtitle;
+
+      updateTicker();
+
+      // Info list
+      document.getElementById("infoListContainer").innerHTML = state.infos.map((txt, i) => `
+        <div class="gold-glow-card rounded-2xl p-3.5 flex items-center gap-3">
+          <span class="w-7 h-7 rounded-lg bg-amber-400/15 text-amber-300 font-bold text-xs flex items-center justify-center shrink-0">${i + 1}</span>
+          <p class="text-sm text-slate-100">${escapeHtml(txt)}</p>
+        </div>
+      `).join("");
+
+      // Profile & Visi Misi
+      document.getElementById("profilePhoto").src = state.profileUrl;
+      document.getElementById("profileName").textContent = state.clubName + " Volleyball Club";
+      document.getElementById("profileAddress").textContent = state.address;
+      document.getElementById("visionText").textContent = state.vision;
+      document.getElementById("missionList").innerHTML = state.missions.map(m => `<li>${escapeHtml(m)}</li>`).join("");
+      document.getElementById("rosterContainer").innerHTML = state.roster.map(r => `
+        <div class="flex items-center justify-between bg-[#071224] border border-amber-400/15 rounded-xl px-3 py-2">
+          <div>
+            <p class="text-xs font-bold text-white">${escapeHtml(r.name)}</p>
+            <p class="text-[11px] text-slate-400">${escapeHtml(r.role)}</p>
+          </div>
+          <span class="text-xs font-extrabold text-amber-300">${escapeHtml(r.num)}</span>
+        </div>
+      `).join("");
+
+      // Progja
+      document.getElementById("progjaContainer").innerHTML = state.progja.map(p => `
+        <div class="gold-glow-card rounded-2xl p-3.5 flex items-center justify-between gap-2">
+          <p class="text-sm font-bold text-white">${escapeHtml(p.title)}</p>
+          <span class="text-[10px] font-bold uppercase px-2.5 py-1 rounded-lg bg-amber-400/15 text-amber-300 border border-amber-400/30 shrink-0">${escapeHtml(p.status)}</span>
+        </div>
+      `).join("");
+      // Donasi: Antrean Konfirmasi (Refresh, Konfirmasi ke Lonceng, Hapus) + Riwayat
+      state.pendingDonations = state.pendingDonations || [];
+      state.donations = state.donations || [];
+      const pendingCount = state.pendingDonations.length;
+      const badgeEl = document.getElementById("edPendingBadge");
+      if (badgeEl) {
+        badgeEl.textContent = `Menunggu konfirmasi: ${pendingCount} data (klik Refresh Data untuk sinkronisasi)`;
+      }
+
+      const pendingHtml = state.pendingDonations.map((d, i) => `
+        <div class="bg-[#122645] border border-amber-400/40 rounded-xl p-2.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <span class="inline-block text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-amber-400 text-[#071224] mb-1">Menunggu Konfirmasi</span>
+              <p class="text-xs font-bold text-white truncate">${escapeHtml(d.name)} • Rp ${Number(d.amount || 0).toLocaleString("id-ID")}</p>
+              <p class="text-[10px] text-slate-300">${escapeHtml(d.time || "")}</p>
+            </div>
+          </div>
+          <div class="flex gap-1.5">
+            <button type="button" onclick="approvePendingDonation(${i})" class="flex-1 py-1.5 rounded-lg bg-emerald-500/25 border border-emerald-400/50 text-emerald-200 text-[10px] font-bold cursor-pointer">
+              Konfirmasi &amp; Tampil di Lonceng
+            </button>
+            <button type="button" onclick="deletePendingDonation(${i})" class="px-2.5 py-1.5 rounded-lg bg-rose-500/20 text-rose-200 text-[10px] font-bold cursor-pointer">
+              Hapus
+            </button>
+          </div>
+        </div>
+      `).join("");
+
+      const approvedHtml = state.donations.map((d, i) => `
+        <div class="bg-[#071224] border border-amber-400/20 rounded-xl p-2.5 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <span class="inline-block text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 mb-1">Terkonfirmasi</span>
+            <p class="text-xs font-bold text-white truncate">${escapeHtml(d.name)} • Rp ${Number(d.amount || 0).toLocaleString("id-ID")}</p>
+            <p class="text-[10px] text-slate-400">${escapeHtml(d.time || "")}</p>
+          </div>
+          <button type="button" onclick="deleteDonationItem(${i})" class="px-2 py-1 rounded bg-rose-500/20 text-rose-200 text-[10px] font-bold cursor-pointer shrink-0">Hapus</button>
+        </div>
+      `).join("");
+
+      document.getElementById("edDonationList").innerHTML =
+        (pendingHtml + approvedHtml) || `<p class="text-[11px] text-slate-400">Belum ada catatan donasi.</p>`;
+      lucide.createIcons();
+    }
+
+    function renderChats() {
+      const box = document.getElementById("chatMessages");
+      box.innerHTML = state.chats.map(c => `
+        <div class="bg-[#071224] border border-amber-400/15 rounded-xl p-2.5">
+          <div class="flex items-center justify-between text-[10px] mb-1">
+            <span class="font-bold text-amber-300">${escapeHtml(c.sender)}</span>
+            <span class="text-slate-400">${escapeHtml(c.time || "")}</span>
+          </div>
+          <p class="text-xs text-slate-100 break-words">${escapeHtml(c.text)}</p>
+        </div>
+      `).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    // Editor Populate & Save
+    function populateEditorFields() {
+      document.getElementById("edClubName").value = state.clubName;
+      document.getElementById("edClubSub").value = state.clubSub;
+      document.getElementById("edLogoUrl").value = state.logoUrl;
+      document.getElementById("edProfileUrl").value = state.profileUrl;
+      document.getElementById("edQrisUrl").value = state.qrisUrl;
+      document.getElementById("edVision").value = state.vision;
+      document.getElementById("edMission").value = state.missions.join("\n");
+      document.getElementById("edInfos").value = state.infos.join("\n");
+      document.getElementById("edHeroTitle").value = state.hero.title;
+      document.getElementById("edHeroDate").value = state.hero.dateTime;
+      document.getElementById("edHeroLoc").value = state.hero.location;
+      document.getElementById("edFirebaseJson").value = state.cloud.firebaseJson || "";
+      document.getElementById("edOneSignalId").value = state.cloud.oneSignalAppId || "";
+      renderEditorLists();
+    }
+
+    function renderEditorLists() {
+      // Progja: Edit & Hapus
+      document.getElementById("edProgjaList").innerHTML = state.progja.map((p, i) => `
+        <div class="bg-[#071224] border border-amber-400/20 rounded-xl p-2.5 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-xs font-bold text-white truncate">${escapeHtml(p.title)}</p>
+            <p class="text-[10px] text-amber-300">${escapeHtml(p.status)}</p>
+          </div>
+          <div class="flex gap-1 shrink-0">
+            <button type="button" onclick="editProgjaItem(${i})" class="px-2 py-1 rounded bg-amber-400/20 text-amber-200 text-[10px] font-bold cursor-pointer">Edit</button>
+            <button type="button" onclick="deleteProgjaItem(${i})" class="px-2 py-1 rounded bg-rose-500/20 text-rose-200 text-[10px] font-bold cursor-pointer">Hapus</button>
+          </div>
+        </div>
+      `).join("") || `<p class="text-[11px] text-slate-400">Belum ada program kerja.</p>`;
+
+      // Roster: Edit & Hapus (tanpa batas anggota)
+      document.getElementById("edRosterList").innerHTML = state.roster.map((r, i) => `
+        <div class="bg-[#071224] border border-amber-400/20 rounded-xl p-2.5 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-xs font-bold text-white truncate">${escapeHtml(r.name)} <span class="text-amber-300">${escapeHtml(r.num)}</span></p>
+            <p class="text-[10px] text-slate-400 truncate">${escapeHtml(r.role)}</p>
+          </div>
+          <div class="flex gap-1 shrink-0">
+            <button type="button" onclick="editRosterItem(${i})" class="px-2 py-1 rounded bg-amber-400/20 text-amber-200 text-[10px] font-bold cursor-pointer">Edit</button>
+            <button type="button" onclick="deleteRosterItem(${i})" class="px-2 py-1 rounded bg-rose-500/20 text-rose-200 text-[10px] font-bold cursor-pointer">Hapus</button>
+          </div>
+        </div>
+      `).join("") || `<p class="text-[11px] text-slate-400">Belum ada pemain.</p>`;
+
+      // Pengumuman: Edit & Hapus
+      document.getElementById("edAnnList").innerHTML = state.announcements.map((a, i) => `
+        <div class="bg-[#071224] border border-amber-400/20 rounded-xl p-2.5 flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-xs font-bold text-amber-300 truncate">${escapeHtml(a.title)}</p>
+            <p class="text-[10px] text-slate-300 line-clamp-2">${escapeHtml(a.body)}</p>
+          </div>
+          <div class="flex gap-1 shrink-0">
+            <button type="button" onclick="editAnnouncementItem(${i})" class="px-2 py-1 rounded bg-amber-400/20 text-amber-200 text-[10px] font-bold cursor-pointer">Edit</button>
+            <button type="button" onclick="deleteAnnouncementItem(${i})" class="px-2 py-1 rounded bg-rose-500/20 text-rose-200 text-[10px] font-bold cursor-pointer">Hapus</button>
+          </div>
+        </div>
+      `).join("") || `<p class="text-[11px] text-slate-400">Belum ada pengumuman.</p>`;
+
+      // Donasi: Hapus manual
+      state.donations = state.donations || [];
+      document.getElementById("edDonationList").innerHTML = state.donations.map((d, i) => `
+        <div class="bg-[#071224] border border-amber-400/20 rounded-xl p-2.5 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-xs font-bold text-white truncate">${escapeHtml(d.name)} • Rp ${Number(d.amount || 0).toLocaleString("id-ID")}</p>
+            <p class="text-[10px] text-slate-400">${escapeHtml(d.time || "")}</p>
+          </div>
+          <button type="button" onclick="deleteDonationItem(${i})" class="px-2 py-1 rounded bg-rose-500/20 text-rose-200 text-[10px] font-bold cursor-pointer shrink-0">Hapus</button>
+        </div>
+      `).join("") || `<p class="text-[11px] text-slate-400">Belum ada catatan donasi.</p>`;
+    }
+
+    window.saveBrandFromEditor = async function() {
+      state.clubName = document.getElementById("edClubName").value.trim() || "HIPORTAL";
+      state.clubSub = document.getElementById("edClubSub").value.trim() || state.clubSub;
+      state.logoUrl = document.getElementById("edLogoUrl").value.trim() || state.logoUrl;
+      state.profileUrl = document.getElementById("edProfileUrl").value.trim() || state.profileUrl;
+      state.qrisUrl = document.getElementById("edQrisUrl").value.trim() || state.qrisUrl;
+      state.vision = document.getElementById("edVision").value.trim() || state.vision;
+      state.missions = document.getElementById("edMission").value.split("\n").map(s => s.trim()).filter(Boolean);
+      saveLocalState();
+      await syncStateToFirebase();
+      renderAll();
+      showToast("Profil & media tersimpan");
+    };
+
+    window.saveInfoScheduleFromEditor = async function() {
+      const lines = document.getElementById("edInfos").value.split("\n").map(s => s.trim()).filter(Boolean);
+      if (lines.length) state.infos = lines;
+      state.hero.title = document.getElementById("edHeroTitle").value.trim() || state.hero.title;
+      state.hero.dateTime = document.getElementById("edHeroDate").value.trim() || state.hero.dateTime;
+      state.hero.location = document.getElementById("edHeroLoc").value.trim() || state.hero.location;
+      tickerIdx = 0;
+      saveLocalState();
+      await syncStateToFirebase();
+      renderAll();
+      showToast("Info & jadwal diperbarui");
+    };
+
+    window.addProgjaItem = async function() {
+      const title = document.getElementById("edProgjaTitle").value.trim();
+      const status = document.getElementById("edProgjaStatus").value.trim() || "Terjadwal";
+      if (!title) return;
+      state.progja.unshift({ title, status });
+      document.getElementById("edProgjaTitle").value = "";
+      saveLocalState();
+      await syncStateToFirebase();
+      renderAll();
+      renderEditorLists();
+      showToast("Program kerja ditambahkan");
+    };
+
+    window.editProgjaItem = async function(index) {
+      const item = state.progja[index];
+      if (!item) return;
+      const newTitle = prompt("Edit judul program kerja:", item.title);
+      if (newTitle === null) return;
+      const newStatus = prompt("Edit status program kerja:", item.status);
+      if (newStatus === null) return;
+      state.progja[index] = {
+        title: newTitle.trim() || item.title,
+        status: newStatus.trim() || item.status
+      };
+      saveLocalState();
+      await syncStateToFirebase();
+      renderAll();
+      renderEditorLists();
+      showToast("Program kerja diperbarui");
+    };
+
+    window.deleteProgjaItem = async function(index) {
+      state.progja.splice(index, 1);
+      saveLocalState();
+      await syncStateToFirebase();
+      renderAll();
+      renderEditorLists();
+      showToast("Program kerja dihapus");
+    };
+
+    // Roster CRUD (tanpa batas anggota)
+    window.addRosterItem = async function() {
+      const name = document.getElementById("edRosterName").value.trim();
+      const role = document.getElementById("edRosterRole").value.trim() || "Pemain";
+      const num = document.getElementById("edRosterNum").value.trim() || "#00";
+      if (!name) return;
+      state.roster.push({ name, role, num });
+      document.getElementById("edRosterName").value = "";
+      document.getElementById("edRosterRole").value = "";
+      document.getElementById("edRosterNum").value = "";
+      saveLocalState();
+      await syncStateToFirebase();
+      renderAll();
+      renderEditorLists();
+      showToast("Pemain ditambahkan ke roster");
+    };
+
+    window.editRosterItem = async function(index) {
+      const item = state.roster[index];
+      if (!item) return;
+      const name = prompt("Edit nama pemain:", item.name);
+      if (name === null) return;
+      const role = prompt("Edit posisi/peran:", item.role);
+      if (role === null) return;
+      const num = prompt("Edit nomor punggung:", item.num);
+      if (num === null) return;
+      state.roster[index] = {
+        name: name.trim() || item.name,
+        role: role.trim() || item.role,
+        num: num.trim() || item.num
+      };
+      saveLocalState();
+      await syncStateToFirebase();
+      renderAll();
+      renderEditorLists();
+      showToast("Data pemain diperbarui");
+    };
+
+    window.deleteRosterItem = async function(index) {
+      state.roster.splice(index, 1);
+      saveLocalState();
+      await syncStateToFirebase();
+      renderAll();
+      renderEditorLists();
+      showToast("Pemain dihapus dari roster");
+    };
+
+    window.addGalleryItem = async function() {
+      const title = document.getElementById("edGalleryTitle").value.trim();
+      const url = document.getElementById("edGalleryUrl").value.trim();
+      if (!title || !url) return;
+      state.gallery.unshift({ title, url, date: new Date().toLocaleDateString("id-ID") });
+      document.getElementById("edGalleryTitle").value = "";
+      document.getElementById("edGalleryUrl").value = "";
+      saveLocalState();
+      await syncStateToFirebase();
+      renderAll();
+      showToast("Foto kegiatan ditambahkan");
+    };
+
+    window.publishAnnouncement = async function() {
+      const title = document.getElementById("edAnnTitle").value.trim();
+      const body = document.getElementById("edAnnBody").value.trim();
+      if (!title || !body) return;
+      state.announcements.unshift({
+        title,
+        body,
+        time: new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })
+      });
+      document.getElementById("edAnnTitle").value = "";
+      document.getElementById("edAnnBody").value = "";
+      document.getElementById("notifBadge").classList.remove("hidden");
+      saveLocalState();
+      await syncStateToFirebase();
+      renderAll();
+      renderEditorLists();
+
+      // Notifikasi lokal browser jika diizinkan
+      if ("Notification" in window && Notification.permission === "granted") {
+        new Notification(title, { body });
+      }
+      showToast("Pengumuman dipublikasikan");
+    };
+
+    window.editAnnouncementItem = async function(index) {
+      const item = state.announcements[index];
+      if (!item) return;
+      const title = prompt("Edit judul pengumuman:", item.title);
+      if (title === null) return;
+      const body = prompt("Edit isi pengumuman:", item.body);
+      if (body === null) return;
+      state.announcements[index] = {
+        ...item,
+        title: title.trim() || item.title,
+        body: body.trim() || item.body
+      };
+      saveLocalState();
+      await syncStateToFirebase();
+      renderAll();
+      renderEditorLists();
+      showToast("Pengumuman diperbarui");
+    };
+
+    window.deleteAnnouncementItem = async function(index) {
+      state.announcements.splice(index, 1);
+      saveLocalState();
+      await syncStateToFirebase();
+      renderAll();
+      renderEditorLists();
+      showToast("Pengumuman dihapus");
+    };
+    function pushDonationToBell(name, amount) {
+      const formatted = Number(amount || 0).toLocaleString("id-ID");
+      const time = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+      const title = "🎉 Donasi Baru Diterima!";
+      const body = `Terimakasih kepada ${name} Sudah mendukung organisasi bola voli hiportal! (Rp ${formatted}) 🥰🙌✨🏐`;
+
+      state.donations = state.donations || [];
+      state.donations.unshift({ name, amount: Number(amount || 0), time });
+      state.announcements.unshift({ title, body, time });
+      document.getElementById("notifBadge").classList.remove("hidden");
+
+      if ("Notification" in window && Notification.permission === "granted") {
+        new Notification(title, { body });
+      }
+    }
+
+    window.submitDonationConfirm = async function(e) {
+      e.preventDefault();
+      const name = document.getElementById("donorName").value.trim();
+      const amount = Number(document.getElementById("donorAmount").value || 0);
+      if (!name || amount <= 0) return;
+
+      const time = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+      state.pendingDonations = state.pendingDonations || [];
+      state.pendingDonations.unshift({ name, amount, time, status: "pending" });
+
+      saveLocalState();
+      await syncStateToFirebase();
+      if (editorUnlocked) renderEditorLists();
+      e.target.reset();
+      showToast("Konfirmasi donasi terkirim. Menunggu verifikasi admin di Menu Editor.");
+    };
+
+    window.refreshDonationQueue = async function() {
+      state = { ...loadState(), cloud: state.cloud };
+      if (fbDb) {
+        try {
+          const { getDoc } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
+          const snap = await getDoc(doc(fbDb, "hiportal_config", "main"));
+          if (snap.exists()) {
+            const remote = snap.data();
+            state = { ...state, ...remote, cloud: state.cloud };
+            saveLocalState();
+          }
+        } catch (err) {
+          console.warn("Gagal refresh data donasi dari Firebase:", err);
+        }
+      }
+      renderAll();
+      renderEditorLists();
+      showToast(`Data donasi diperbarui (${(state.pendingDonations || []).length} menunggu konfirmasi)`);
+    };
+
+    window.approvePendingDonation = async function(index) {
+      state.pendingDonations = state.pendingDonations || [];
+      const item = state.pendingDonations[index];
+      if (!item) return;
+
+      state.pendingDonations.splice(index, 1);
+      pushDonationToBell(item.name, item.amount);
+
+      saveLocalState();
+      await syncStateToFirebase();
+      renderAll();
+      renderEditorLists();
+      showToast(`Donasi ${item.name} dikonfirmasi & tampil di lonceng!`);
+    };
+
+    window.deletePendingDonation = async function(index) {
+      state.pendingDonations = state.pendingDonations || [];
+      state.pendingDonations.splice(index, 1);
+      saveLocalState();
+      await syncStateToFirebase();
+      renderEditorLists();
+      showToast("Antrean konfirmasi donasi dihapus");
+    };
+
+    window.addManualDonation = async function() {
+      const name = document.getElementById("edDonorName").value.trim();
+      const amount = Number(document.getElementById("edDonorAmount").value || 0);
+      const pushBell = document.getElementById("edDonorPushBell").checked;
+      if (!name || amount <= 0) return;
+
+      const time = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+      state.donations = state.donations || [];
+      state.donations.unshift({ name, amount, time });
+
+      if (pushBell) {
+        const formatted = amount.toLocaleString("id-ID");
+        state.announcements.unshift({
+          title: "🎉 Donasi Baru Diterima!",
+          body: `Terimakasih kepada ${name} Sudah mendukung organisasi bola voli hiportal! (Rp ${formatted}) 🥰🙌✨🏐`,
+          time
+        });
+        document.getElementById("notifBadge").classList.remove("hidden");
+      }
+
+      document.getElementById("edDonorName").value = "";
+      document.getElementById("edDonorAmount").value = "";
+      saveLocalState();
+      await syncStateToFirebase();
+      renderAll();
+      renderEditorLists();
+      showToast("Informasi donasi ditambahkan");
+    };
+
+    window.deleteDonationItem = async function(index) {
+      state.donations = state.donations || [];
+      state.donations.splice(index, 1);
+      saveLocalState();
+      await syncStateToFirebase();
+      renderEditorLists();
+      showToast("Informasi donasi dihapus");
+    };
+
+    // Chat Publik (Firebase + Fallback Lokal)
+    window.sendChatMessage = async function(e) {
+      e.preventDefault();
+      const sender = (document.getElementById("chatSender").value.trim() || "Anggota");
+      const text = document.getElementById("chatInput").value.trim();
+      if (!text) return;
+      const time = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+
+      if (fbDb) {
+        try {
+          await addDoc(collection(fbDb, "hiportal_public_chat"), {
+            sender,
+            text,
+            time,
+            createdAt: Date.now()
+          });
+          document.getElementById("chatInput").value = "";
+          return;
+        } catch (err) {
+          console.warn("Firebase chat fallback:", err);
+        }
+      }
+
+      state.chats.push({ sender, text, time });
+      saveLocalState();
+      renderChats();
+      document.getElementById("chatInput").value = "";
+    };
+
+    // Search Modal
+    window.openSearchModal = function() {
+      document.getElementById("searchModal").classList.remove("hidden");
+      document.getElementById("searchInput").value = "";
+      document.getElementById("searchResults").innerHTML = "";
+      document.getElementById("searchInput").focus();
+    };
+    window.closeSearchModal = function() {
+      document.getElementById("searchModal").classList.add("hidden");
+    };
+    window.runSearch = function() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      if (!q) {
+        document.getElementById("searchResults").innerHTML = "";
+        return;
+      }
+      const hits = [];
+      state.progja.forEach(p => { if (p.title.toLowerCase().includes(q)) hits.push({ tab: "progja", label: "Progja: " + p.title }); });
+      state.schedules.forEach(s => { if (s.title.toLowerCase().includes(q)) hits.push({ tab: "schedule", label: "Jadwal: " + s.title }); });
+      state.announcements.forEach(a => { if (a.title.toLowerCase().includes(q)) hits.push({ tab: "announcements", label: "Info: " + a.title }); });
+      document.getElementById("searchResults").innerHTML = hits.length
+        ? hits.map(h => `<button type="button" onclick="closeSearchModal();switchTab('${h.tab}')" class="w-full text-left p-2.5 rounded-xl bg-[#071224] border border-amber-400/20 text-amber-100 cursor-pointer">${escapeHtml(h.label)}</button>`).join("")
+        : `<p class="text-slate-400 p-2">Tidak ada hasil.</p>`;
+    };
+
+    // OneSignal Permission
+    window.requestOneSignalPermission = function() {
+      if (window.OneSignalDeferred) {
+        window.OneSignalDeferred.push(async function(OneSignal) {
+          try {
+            await OneSignal.Notifications.requestPermission();
+            showToast("Notifikasi OneSignal aktif");
+          } catch {
+            showToast("Izin notifikasi belum aktif");
+          }
+        });
+      } else if ("Notification" in window) {
+        Notification.requestPermission().then(p => showToast("Status notifikasi: " + p));
+      }
+    };
+
+    async function syncStateToFirebase() {
+      if (!fbDb) return;
+      try {
+        const clean = structuredClone(state);
+        delete clean.chats;
+        await setDoc(doc(fbDb, "hiportal_config", "main"), clean, { merge: true });
+      } catch (err) {
+        console.warn("Gagal sync config Firebase:", err);
+      }
+    }
+
+    function initCloudIntegrations() {
+      // OneSignal Init
+      if (state.cloud.oneSignalAppId && window.OneSignalDeferred) {
+        window.OneSignalDeferred.push(async function(OneSignal) {
+          await OneSignal.init({ appId: state.cloud.oneSignalAppId });
+        });
+      }
+
+      // Firebase Init
+      if (!state.cloud.firebaseJson) return;
+      try {
+        const cfg = JSON.parse(state.cloud.firebaseJson);
+        const app = initializeApp(cfg);
+        const auth = getAuth(app);
+        signInAnonymously(auth).catch(() => {});
+        fbDb = getFirestore(app);
+
+        document.getElementById("firebaseStatusDot").className = "w-2 h-2 rounded-full bg-emerald-400";
+        document.getElementById("firebaseStatusText").textContent = "Terhubung Firebase";
+        document.getElementById("chatSyncLabel").textContent = "Terhubung Firebase Real-Time";
+
+        if (fbUnsubChat) fbUnsubChat();
+        const chatQuery = query(collection(fbDb, "hiportal_public_chat"), limit(60));
+        fbUnsubChat = onSnapshot(chatQuery, snap => {
+          const rows = [];
+          snap.forEach(d => rows.push(d.data()));
+          rows.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+          if (rows.length) {
+            state.chats = rows;
+            renderChats();
+          }
+        }, err => console.warn("Chat snapshot error:", err));
+
+        if (fbUnsubState) fbUnsubState();
+        fbUnsubState = onSnapshot(doc(fbDb, "hiportal_config", "main"), snap => {
+          if (snap.exists() && !editorUnlocked) {
+            const remote = snap.data();
+            state = { ...state, ...remote, cloud: state.cloud };
+            saveLocalState();
+            renderAll();
+          }
+        }, err => console.warn("Config snapshot error:", err));
+      } catch (err) {
+        console.warn("Firebase config tidak valid:", err);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return String(str ?? "").replace(/"/g, "&quot;");
+    }
+
+    // Render awal ikon
+    lucide.createIcons();
+  </script>
+</body>
+</html>
