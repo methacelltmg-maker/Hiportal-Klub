@@ -1,0 +1,20 @@
+{
+  "name": "HIPORTAL - Volleyball Club",
+  "short_name": "Hiportal",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#071224",
+  "theme_color": "#071224",
+  "icons": [
+    {
+      "src": "https://res.cloudinary.com/qjsfe539/image/upload/v1798828086/image_d71eda59_192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://res.cloudinary.com/qjsfe539/image/upload/v1798784825/Logo_Hiportal_Klub_Kolaborasi_512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
