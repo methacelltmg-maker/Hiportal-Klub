@@ -2308,12 +2308,38 @@ const text = sensorKataKasar(rawText);
           const jumlahLama = state.chats ? state.chats.length : 0;
           const baruSajaKirimSendiri = (Date.now() - (window._waktuKirimSendiri || 0)) < 3000;
 
-          if (jumlahLama > 0 && rows.length > jumlahLama && !baruSajaKirimSendiri) {
+                    if (jumlahLama > 0 && rows.length > jumlahLama && !baruSajaKirimSendiri) {
             bunyiLoncengChat();
-                        const badge = document.getElementById("notifBadge");
+            const badge = document.getElementById("notifBadge");
             if (badge) badge.classList.remove("hidden");
 
+            const sedangBukaChat = !document.getElementById("tab-chat")?.classList.contains("hidden");
+            if (!sedangBukaChat) {
+              const selisih = rows.length - jumlahLama;
+              window._unreadChatCount = (window._unreadChatCount || 0) + selisih;
+
+              const cardBadge = document.getElementById("chatUnreadBadge");
+              if (cardBadge) {
+                cardBadge.textContent = window._unreadChatCount > 99 ? "99+" : window._unreadChatCount;
+                cardBadge.classList.remove("hidden");
+              }
+
+              const navChatBtn = document.querySelector('.nav-item[data-nav="chat"]');
+              if (navChatBtn) {
+                navChatBtn.classList.add("relative");
+                let navBadge = document.getElementById("navChatUnreadBadge");
+                if (!navBadge) {
+                  navBadge = document.createElement("span");
+                  navBadge.id = "navChatUnreadBadge";
+                  navBadge.className = "absolute top-0.5 right-3 min-w-[16px] h-4 px-1 rounded-full bg-rose-600 text-white text-[9px] font-extrabold flex items-center justify-center";
+                  navChatBtn.appendChild(navBadge);
+                }
+                navBadge.textContent = window._unreadChatCount > 99 ? "99+" : window._unreadChatCount;
+                navBadge.classList.remove("hidden");
+              }
+            }
           }
+
 
           state.chats = rows;
           renderChats();
