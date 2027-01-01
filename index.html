@@ -2195,6 +2195,9 @@ const text = sensorKataKasar(rawText);
             time,
             createdAt: Date.now()
           });
+                  window._waktuKirimSendiri = Date.now();
+        kirimPushOneSignal("Chat Baru - " + sender, text);
+
           document.getElementById("chatInput").value = "";
           return;
         } catch (err) {
