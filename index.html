@@ -2267,10 +2267,12 @@ const text = sensorKataKasar(rawText);
     function initCloudIntegrations() {
       if (state.cloud && state.cloud.oneSignalAppId && window.OneSignalDeferred) {
         window.OneSignalDeferred.push(async function(OneSignal) {
-          await OneSignal.init({ appId: state.cloud.oneSignalAppId });
-                  OneSignal.Notifications.addEventListener("foregroundWillDisplay", (event) => {
+                  await OneSignal.init({ appId: state.cloud.oneSignalAppId });
+        OneSignal.Notifications.addEventListener("foregroundWillDisplay", (event) => {
           event.notification.display();
         });
+      });
+
       }
 
       if (!state.cloud || !state.cloud.firebaseJson) return;
