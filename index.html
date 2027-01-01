@@ -88,7 +88,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Custom Scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -117,13 +116,21 @@
     <div class="relative z-10 w-full max-w-md flex flex-col items-center text-center">
       <div class="relative mb-6">
         <div class="absolute -inset-3 rounded-full bg-amber-400/20 blur-xl"></div>
-        <img
-          id="startLogo"
-          src="https://placehold.co/220x220/0d1d36/f3cf7a?text=HIPORTAL"
-          onerror="this.src='https://placehold.co/220x220/0d1d36/f3cf7a?text=HIPORTAL'"
-          alt="Logo HIPORTAL"
-          class="relative w-32 h-32 sm:w-36 sm:h-36 rounded-full object-cover border-2 border-amber-400/80 shadow-2xl"
-        />
+        <div class="relative w-32 h-32 sm:w-36 sm:h-36 rounded-full overflow-hidden border-2 border-amber-400/80 shadow-2xl bg-[#0d1d36] flex items-center justify-center">
+          <img
+            id="startLogo"
+            data-media-role="logo"
+            src="https://placehold.co/220x220/0d1d36/f3cf7a?text=HIPORTAL"
+            alt="Logo HIPORTAL"
+            class="block w-full h-full object-cover"
+          />
+          <span
+            id="startLogoFallback"
+            class="hidden font-display font-extrabold text-sm tracking-wider text-amber-300 px-2 text-center select-none"
+          >
+            HIPORTAL
+          </span>
+        </div>
       </div>
 
       <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase bg-amber-400/15 text-amber-300 border border-amber-400/35 mb-3">
@@ -164,16 +171,19 @@
   <div id="appShell" class="hidden min-h-screen flex flex-col items-center bg-[#071224]">
     <div class="w-full max-w-[460px] min-h-screen flex flex-col bg-[#071224] relative shadow-2xl border-x border-amber-400/10">
 
-      <!-- TOP HEADER (Mirip Referensi) -->
+      <!-- TOP HEADER -->
       <header class="sticky top-0 z-30 bg-[#071224]/95 backdrop-blur-md border-b border-amber-400/15 px-4 py-3 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
-          <img
-            id="headerLogo"
-            src="https://placehold.co/96x96/0d1d36/f3cf7a?text=HP"
-            onerror="this.src='https://placehold.co/96x96/0d1d36/f3cf7a?text=HP'"
-            alt="Logo"
-            class="w-11 h-11 rounded-full object-cover border border-amber-400/70 shrink-0"
-          />
+          <div class="relative w-11 h-11 rounded-full overflow-hidden border border-amber-400/70 bg-[#0d1d36] flex items-center justify-center shrink-0">
+            <img
+              id="headerLogo"
+              data-media-role="logo"
+              src="https://placehold.co/96x96/0d1d36/f3cf7a?text=HP"
+              alt="Logo"
+              class="block w-full h-full object-cover"
+            />
+            <span id="headerLogoFallback" class="hidden text-[10px] font-extrabold text-amber-300">HP</span>
+          </div>
           <div class="min-w-0">
             <h2 id="headerTitle" class="font-display font-extrabold text-lg leading-tight tracking-wide text-white truncate">
               HIPORTAL
@@ -185,7 +195,6 @@
         </div>
 
         <div class="flex items-center gap-1.5 shrink-0">
-          <!-- Tombol Notifikasi / Papan Pengumuman -->
           <button
             type="button"
             onclick="switchTab('announcements')"
@@ -196,7 +205,6 @@
             <span id="notifBadge" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-[#071224]"></span>
           </button>
 
-          <!-- Tombol Pencarian -->
           <button
             type="button"
             onclick="openSearchModal()"
@@ -211,21 +219,28 @@
       <!-- BODY KONTEN -->
       <main class="flex-1 px-4 pt-3 pb-24 space-y-4">
 
-        <!-- ===================================================== -->
-        <!-- TAB 1: BERANDA                                         -->
-        <!-- ===================================================== -->
+        <!-- TAB 1: BERANDA -->
         <section id="tab-home" class="space-y-4">
-          <!-- Ticker Info Utama Otomatis Berganti -->
-          <div class="flex items-center gap-2 bg-[#0d1d36] border border-amber-400/25 rounded-xl px-2.5 py-2 overflow-hidden">
+          <!-- INFO UTAMA (Sekarang bisa diklik / tap untuk baca penuh) -->
+          <div class="flex items-center gap-2 bg-[#0d1d36] border border-amber-400/30 hover:border-amber-400/60 transition rounded-xl px-2.5 py-2 overflow-hidden">
             <span class="shrink-0 bg-[#a81c2c] text-white text-[10px] font-extrabold uppercase tracking-wider px-2 py-1 rounded-md">
               INFO UTAMA
             </span>
-            <div class="flex-1 min-w-0">
-              <p id="infoTickerText" class="text-xs text-amber-100 font-medium truncate ticker-fade">
+            <button
+              type="button"
+              onclick="openInfoDetailModal()"
+              class="flex-1 min-w-0 flex items-center gap-1.5 text-left cursor-pointer group"
+              aria-label="Baca detail info utama"
+            >
+              <p id="infoTickerText" class="flex-1 text-xs text-amber-100 font-medium truncate ticker-fade group-hover:text-amber-300 transition">
                 🏆 Turnamen Bupati Cup Temanggung dimulai 12 Jan
               </p>
-            </div>
-            <div class="flex items-center gap-1 shrink-0">
+              <span class="shrink-0 inline-flex items-center gap-0.5 text-[10px] font-bold text-amber-300/90 bg-amber-400/10 border border-amber-400/25 px-1.5 py-0.5 rounded-md">
+                Baca
+                <i data-lucide="chevron-right" class="w-3 h-3"></i>
+              </span>
+            </button>
+            <div class="flex items-center gap-0.5 shrink-0 border-l border-amber-400/15 pl-1">
               <button type="button" onclick="prevInfoTicker()" class="p-1 text-slate-400 hover:text-amber-300 cursor-pointer" aria-label="Info sebelumnya">
                 <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
               </button>
@@ -235,7 +250,6 @@
             </div>
           </div>
 
-          <!-- Hero Card Jadwal Terdekat -->
           <div class="relative rounded-2xl overflow-hidden hero-court-bg gold-glow-card p-4 sm:p-5">
             <div class="flex items-center justify-between gap-2 mb-2">
               <span class="text-[11px] font-bold tracking-[0.16em] uppercase text-amber-300">
@@ -276,7 +290,6 @@
             </div>
           </div>
 
-          <!-- Menu Utama (Grid 2x2 Mirip Referensi) -->
           <div>
             <div class="flex items-center justify-between mb-2.5">
               <h3 class="text-xs font-bold tracking-[0.16em] uppercase text-amber-200/90">
@@ -325,7 +338,6 @@
             </div>
           </div>
 
-          <!-- Kabar Terbaru Preview -->
           <div onclick="switchTab('gallery')" class="gold-glow-card rounded-2xl p-3.5 flex items-center gap-3 cursor-pointer hover:brightness-110 transition">
             <div class="flex-1 min-w-0">
               <p class="text-[11px] font-bold text-amber-300 uppercase tracking-wider">Kabar Terbaru</p>
@@ -338,17 +350,15 @@
             </div>
             <img
               id="latestNewsThumb"
+              data-media-role="gallery"
               src="https://placehold.co/120x90/13294a/f3cf7a?text=Foto"
-              onerror="this.src='https://placehold.co/120x90/13294a/f3cf7a?text=Foto'"
               alt="Kabar Terbaru"
-              class="w-16 h-12 rounded-xl object-cover border border-amber-400/40 shrink-0"
+              class="block w-16 h-12 rounded-xl object-cover border border-amber-400/40 shrink-0"
             />
           </div>
         </section>
 
-        <!-- ===================================================== -->
-        <!-- TAB 2: PUSAT MENU TERTATA                             -->
-        <!-- ===================================================== -->
+        <!-- TAB 2: PUSAT MENU TERTATA -->
         <section id="tab-menus" class="hidden space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="font-display font-bold text-lg text-white">Semua Menu</h3>
@@ -435,18 +445,14 @@
           </div>
         </section>
 
-        <!-- ===================================================== -->
-        <!-- TAB 3: MENU INFORMASI                                 -->
-        <!-- ===================================================== -->
+        <!-- TAB 3: MENU INFORMASI -->
         <section id="tab-info" class="hidden space-y-3">
           <h3 class="font-display font-bold text-lg text-white">Menu Informasi</h3>
-          <p class="text-xs text-slate-300">Informasi singkat yang berputar otomatis setiap beberapa detik di beranda.</p>
+          <p class="text-xs text-slate-300">Informasi singkat yang berputar otomatis di beranda. Ketuk untuk membaca detail penuh.</p>
           <div id="infoListContainer" class="space-y-2.5"></div>
         </section>
 
-        <!-- ===================================================== -->
-        <!-- TAB 4: PAPAN PENGUMUMAN (ONESIGNAL)                   -->
-        <!-- ===================================================== -->
+        <!-- TAB 4: PAPAN PENGUMUMAN -->
         <section id="tab-announcements" class="hidden space-y-3">
           <div class="gold-glow-card rounded-2xl p-4 flex items-center justify-between gap-3">
             <div>
@@ -465,18 +471,19 @@
           <div id="announcementsContainer" class="space-y-2.5"></div>
         </section>
 
-        <!-- ===================================================== -->
-        <!-- TAB 5: PROFIL, VISI MISI & ROSTER                      -->
-        <!-- ===================================================== -->
+        <!-- TAB 5: PROFIL, VISI MISI & ROSTER -->
         <section id="tab-profile" class="hidden space-y-3">
           <div class="gold-glow-card rounded-2xl p-4 flex items-center gap-3.5">
-            <img
-              id="profilePhoto"
-              src="https://placehold.co/160x160/0d1d36/f3cf7a?text=Profil"
-              onerror="this.src='https://placehold.co/160x160/0d1d36/f3cf7a?text=Profil'"
-              alt="Foto Profil Klub"
-              class="w-16 h-16 rounded-2xl object-cover border border-amber-400/60 shrink-0"
-            />
+            <div class="relative w-16 h-16 rounded-2xl overflow-hidden border border-amber-400/60 bg-[#0d1d36] flex items-center justify-center shrink-0">
+              <img
+                id="profilePhoto"
+                data-media-role="profile"
+                src="https://placehold.co/160x160/0d1d36/f3cf7a?text=Profil"
+                alt="Foto Profil Klub"
+                class="block w-full h-full object-cover"
+              />
+              <span id="profilePhotoFallback" class="hidden text-[10px] font-bold text-amber-300">Profil</span>
+            </div>
             <div>
               <h3 id="profileName" class="font-display font-extrabold text-base text-white">HIPORTAL Volleyball Club</h3>
               <p id="profileAddress" class="text-xs text-slate-300 mt-0.5">Kalipan, Temanggung, Jawa Tengah</p>
@@ -499,33 +506,39 @@
           </div>
         </section>
 
-        <!-- ===================================================== -->
-        <!-- TAB 6: PROGRAM KERJA                                  -->
-        <!-- ===================================================== -->
+        <!-- TAB 6: PROGRAM KERJA -->
         <section id="tab-progja" class="hidden space-y-3">
           <h3 class="font-display font-bold text-lg text-white">Program Kerja</h3>
           <div id="progjaContainer" class="space-y-2.5"></div>
         </section>
 
-        <!-- ===================================================== -->
-        <!-- TAB 7: FOTO KEGIATAN (GALERI)                         -->
-        <!-- ===================================================== -->
+        <!-- TAB 7: FOTO KEGIATAN -->
         <section id="tab-gallery" class="hidden space-y-3">
           <h3 class="font-display font-bold text-lg text-white">Foto Kegiatan</h3>
           <div id="galleryContainer" class="grid grid-cols-1 gap-3"></div>
         </section>
 
-        <!-- ===================================================== -->
-        <!-- TAB 8: JADWAL                                         -->
-        <!-- ===================================================== -->
+        <!-- TAB 8: JADWAL -->
         <section id="tab-schedule" class="hidden space-y-3">
           <h3 class="font-display font-bold text-lg text-white">Jadwal Latihan &amp; Pertandingan</h3>
+          <!-- Kartu Detail Jadwal Terdekat (Terhubung ke Menu Editor) -->
+          <div id="scheduleHeroDetailCard" class="hero-court-bg gold-glow-card rounded-2xl p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-bold tracking-[0.16em] uppercase text-amber-300">AGENDA TERDEKAT</span>
+              <span id="schedHeroBadge" class="bg-[#a81c2c] text-white text-[9px] font-extrabold uppercase px-2 py-0.5 rounded">LIVE / MENDATANG</span>
+            </div>
+            <h4 id="schedHeroTitle" class="font-display font-extrabold text-base text-white leading-snug"></h4>
+            <p id="schedHeroSubtitle" class="inline-block text-xs font-bold text-amber-300 bg-amber-400/10 border border-amber-400/30 rounded-lg px-2.5 py-1"></p>
+            <div class="text-xs text-slate-200 space-y-1 pt-1">
+              <p class="flex items-center gap-1.5"><i data-lucide="calendar" class="w-3.5 h-3.5 text-amber-300"></i> <span id="schedHeroDateTime"></span></p>
+              <p class="flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-300"></i> <span id="schedHeroLocation"></span></p>
+            </div>
+            <p id="schedHeroDesc" class="text-xs text-slate-200/90 leading-relaxed pt-2 border-t border-amber-400/20 whitespace-pre-line"></p>
+          </div>
           <div id="scheduleContainer" class="space-y-2.5"></div>
         </section>
 
-        <!-- ===================================================== -->
-        <!-- TAB 9: DONASI & QRIS                                  -->
-        <!-- ===================================================== -->
+        <!-- TAB 9: DONASI & QRIS -->
         <section id="tab-donate" class="hidden space-y-3">
           <h3 class="font-display font-bold text-lg text-white">Donasi &amp; QRIS</h3>
           <div class="gold-glow-card rounded-2xl p-4 flex flex-col items-center text-center">
@@ -536,17 +549,16 @@
               </p>
               <img
                 id="qrisImage"
+                data-media-role="qris"
                 src="https://placehold.co/320x320/ffffff/071224?text=QRIS+HIPORTAL"
-                onerror="this.src='https://placehold.co/320x320/ffffff/071224?text=QRIS+HIPORTAL'"
                 alt="QRIS Donasi"
-                class="w-48 h-48 rounded-xl object-contain bg-white"
+                class="block w-48 h-48 rounded-xl object-contain bg-white"
               />
             </div>
             <p id="qrisMerchant" class="mt-3 font-display font-bold text-sm text-white">HIPORTAL KALIPAN</p>
             <p id="qrisNote" class="text-xs text-slate-300 mt-1">Dukungan Anda membantu pengadaan bola, net, dan pembinaan atlet.</p>
           </div>
 
-          <!-- Kartu Transfer Bank (Nama Bank, No. Rekening siap salin, Atas Nama) -->
           <div class="gold-glow-card rounded-2xl p-4 space-y-3">
             <div class="flex items-center gap-2">
               <div class="w-8 h-8 rounded-xl bg-amber-400/15 border border-amber-400/35 flex items-center justify-center text-amber-300">
@@ -594,9 +606,7 @@
           </form>
         </section>
 
-        <!-- ===================================================== -->
-        <!-- TAB 10: CHAT PUBLIK (FIREBASE)                        -->
-        <!-- ===================================================== -->
+        <!-- TAB 10: CHAT PUBLIK -->
         <section id="tab-chat" class="hidden space-y-3">
           <div class="flex items-center justify-between">
             <div>
@@ -631,9 +641,7 @@
           </form>
         </section>
 
-        <!-- ===================================================== -->
-        <!-- TAB 11: MENU EDITOR TERSEMBUNYI (PASSWORD: 2026)      -->
-        <!-- ===================================================== -->
+        <!-- TAB 11: MENU EDITOR TERSEMBUNYI -->
         <section id="tab-editor" class="hidden space-y-4">
           <div class="flex items-center justify-between">
             <div>
@@ -645,7 +653,6 @@
             </button>
           </div>
 
-          <!-- Editor Sub-tabs -->
           <div class="flex gap-1.5 overflow-x-auto pb-1">
             <button type="button" onclick="switchEditorTab('ed-brand')" class="ed-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-400 text-[#071224] shrink-0 cursor-pointer">Profil &amp; Media</button>
             <button type="button" onclick="switchEditorTab('ed-info')" class="ed-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#0d1d36] text-slate-200 border border-amber-400/20 shrink-0 cursor-pointer">Info &amp; Jadwal</button>
@@ -694,6 +701,9 @@
             <label class="block text-xs text-slate-300">Judul Jadwal Terdekat
               <input id="edHeroTitle" type="text" class="mt-1 w-full bg-[#071224] border border-amber-400/25 rounded-xl px-3 py-2 text-sm text-white" />
             </label>
+            <label class="block text-xs text-slate-300">Nama / Jenis Kegiatan Jadwal Terdekat
+              <input id="edHeroSubtitle" type="text" placeholder="Contoh: Latihan Rutin & Sparring Internal" class="mt-1 w-full bg-[#071224] border border-amber-400/25 rounded-xl px-3 py-2 text-sm text-white" />
+            </label>
             <div class="grid grid-cols-2 gap-2">
               <label class="block text-xs text-slate-300">Tanggal &amp; Jam
                 <input id="edHeroDate" type="text" class="mt-1 w-full bg-[#071224] border border-amber-400/25 rounded-xl px-3 py-2 text-sm text-white" />
@@ -702,9 +712,27 @@
                 <input id="edHeroLoc" type="text" class="mt-1 w-full bg-[#071224] border border-amber-400/25 rounded-xl px-3 py-2 text-sm text-white" />
               </label>
             </div>
+            <label class="block text-xs text-slate-300">Deskripsi Detail Jadwal Terdekat
+              <textarea id="edHeroDesc" rows="3" placeholder="Tuliskan detail kegiatan, perlengkapan, atau catatan penting untuk peserta..." class="mt-1 w-full bg-[#071224] border border-amber-400/25 rounded-xl px-3 py-2 text-sm text-white"></textarea>
+            </label>
             <button type="button" onclick="saveInfoScheduleFromEditor()" class="w-full gold-btn font-display font-bold text-sm py-3 rounded-xl cursor-pointer">
               Simpan Info &amp; Jadwal
             </button>
+            <div class="border-t border-amber-400/20 pt-3 space-y-2.5">
+              <h4 class="font-display font-bold text-sm text-amber-300">Daftar Jadwal Lainnya</h4>
+              <input id="edSchedTitle" type="text" placeholder="Nama Kegiatan (contoh: Latihan Rutin & Teknik Dasar)" class="w-full bg-[#071224] border border-amber-400/25 rounded-xl px-3 py-2 text-sm text-white" />
+              <div class="grid grid-cols-2 gap-2">
+                <input id="edSchedDate" type="text" placeholder="Hari/Tgl & Jam" class="w-full bg-[#071224] border border-amber-400/25 rounded-xl px-3 py-2 text-sm text-white" />
+                <input id="edSchedPlace" type="text" placeholder="Lokasi" class="w-full bg-[#071224] border border-amber-400/25 rounded-xl px-3 py-2 text-sm text-white" />
+              </div>
+              <button type="button" onclick="addScheduleItem()" class="w-full gold-btn font-display font-bold text-xs py-2.5 rounded-xl cursor-pointer">
+                + Tambah Jadwal
+              </button>
+              <div id="edScheduleList" class="space-y-2 pt-1"></div>
+              <button type="button" onclick="saveSchedulesFromEditor()" class="w-full bg-emerald-500/25 border border-emerald-400/50 text-emerald-200 font-display font-bold text-xs py-2.5 rounded-xl cursor-pointer">
+                Simpan Daftar Jadwal ke Firebase
+              </button>
+            </div>
           </div>
 
           <!-- ED-PROGJA -->
@@ -725,7 +753,7 @@
             </div>
           </div>
 
-          <!-- ED-ROSTER (Tanpa Batas Anggota, Edit & Hapus) -->
+          <!-- ED-ROSTER -->
           <div id="ed-roster" class="ed-panel hidden gold-glow-card rounded-2xl p-4 space-y-3">
             <h4 class="font-display font-bold text-sm text-amber-300">Kelola Pemain &amp; Roster (Tanpa Batas)</h4>
             <div class="grid grid-cols-1 gap-2">
@@ -750,9 +778,8 @@
             <div id="edAnnList" class="space-y-2 pt-2 border-t border-amber-400/20"></div>
           </div>
 
-          <!-- ED-DONATE (Tambah Manual & Hapus Informasi Donasi) -->
+          <!-- ED-DONATE -->
           <div id="ed-donate" class="ed-panel hidden gold-glow-card rounded-2xl p-4 space-y-3">
-            <!-- Edit Rekening Bank Donasi -->
             <div class="space-y-2 pb-3 border-b border-amber-400/20">
               <h4 class="font-display font-bold text-sm text-amber-300">Edit Rekening Bank Donasi</h4>
               <label class="block text-xs text-slate-300">Nama Bank
@@ -808,7 +835,7 @@
 
       </main>
 
-      <!-- BOTTOM NAVIGATION (bottom-0, menu Donasi dihapus, sisi kanan kosong untuk watermark) -->
+      <!-- BOTTOM NAVIGATION -->
       <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[460px] z-30 bg-[#081529]/95 backdrop-blur-md border-t border-amber-400/20 px-2 pt-1.5 safe-bottom">
         <div class="grid grid-cols-5 gap-1">
           <button type="button" data-nav="home" onclick="switchTab('home')" class="nav-item flex flex-col items-center py-1.5 rounded-xl text-amber-300 cursor-pointer">
@@ -829,23 +856,52 @@
             <span class="nav-dot w-1.5 h-1.5 rounded-full bg-transparent mt-0.5"></span>
           </button>
 
-          <!-- Tombol Admin / Editor Tersembunyi (Password: 2026) -->
           <button type="button" data-nav="editor" onclick="openEditorGate()" class="nav-item flex flex-col items-center py-1.5 rounded-xl text-slate-400 cursor-pointer">
             <i data-lucide="shield-check" class="w-5 h-5"></i>
             <span class="text-[10px] font-semibold mt-0.5">Admin</span>
             <span class="nav-dot w-1.5 h-1.5 rounded-full bg-transparent mt-0.5"></span>
           </button>
 
-          <!-- Kolom kanan sengaja dikosongkan untuk watermark aplikasi lain -->
           <div aria-hidden="true"></div>
         </div>
       </nav>
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- MODAL PASSWORD EDITOR (2026)                              -->
-  <!-- ========================================================= -->
+  <!-- MODAL DETAIL INFO UTAMA (Teks Penuh) -->
+  <div id="infoDetailModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md gold-glow-card rounded-2xl p-5 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="inline-block bg-[#a81c2c] text-white text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md mb-1.5">
+            INFO UTAMA
+          </span>
+          <h3 id="infoModalHeading" class="font-display font-bold text-base text-amber-300">Detail Informasi</h3>
+          <p id="infoModalCounter" class="text-[11px] text-slate-400 mt-0.5">Info 1 dari 1</p>
+        </div>
+        <button type="button" onclick="closeInfoDetailModal()" class="text-slate-400 hover:text-white cursor-pointer p-1" aria-label="Tutup">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="bg-[#071224] border border-amber-400/20 rounded-xl p-4 max-h-60 overflow-y-auto">
+        <p id="infoModalFullText" class="text-sm text-slate-100 leading-relaxed whitespace-pre-wrap break-words"></p>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 pt-1">
+        <button type="button" onclick="stepInfoModal(-1)" class="px-3.5 py-2 rounded-xl bg-[#0d1d36] border border-amber-400/30 text-amber-200 text-xs font-bold flex items-center gap-1 cursor-pointer">
+          <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          <span>Sebelumnya</span>
+        </button>
+        <button type="button" onclick="stepInfoModal(1)" class="px-3.5 py-2 rounded-xl bg-[#0d1d36] border border-amber-400/30 text-amber-200 text-xs font-bold flex items-center gap-1 cursor-pointer">
+          <span>Berikutnya</span>
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PASSWORD EDITOR -->
   <div id="passwordModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-sm gold-glow-card rounded-2xl p-5 space-y-4">
       <div class="flex items-center justify-between">
@@ -871,9 +927,7 @@
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- MODAL PENCARIAN                                           -->
-  <!-- ========================================================= -->
+  <!-- MODAL PENCARIAN -->
   <div id="searchModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-start justify-center p-4 pt-16">
     <div class="w-full max-w-md gold-glow-card rounded-2xl p-4 space-y-3">
       <div class="flex items-center gap-2">
@@ -888,16 +942,16 @@
   </div>
 
   <!-- Toast Notifikasi -->
-  <div id="toastBox" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-[#122645] border border-amber-400/60 text-amber-100 text-xs font-semibold px-4 py-2.5 rounded-xl shadow-2xl"></div>
+  <div id="toastBox" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-[#122645] border border-amber-400/60 text-amber-100 text-xs font-semibold px-4 py-2.5 rounded-xl shadow-2xl max-w-[90vw] text-center"></div>
 
   <!-- ========================================================= -->
   <!-- LOGIKA APLIKASI + FIREBASE & ONESIGNAL                    -->
   <!-- ========================================================= -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import {
-      getFirestore, collection, addDoc, onSnapshot, query, limit, doc, setDoc
+      getFirestore, collection, addDoc, onSnapshot, query, limit, doc, setDoc, getDoc
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const EDITOR_PASSWORD = "2026";
@@ -914,13 +968,21 @@
       measurementId: "G-E6FL738DW7"
     };
 
+    const FALLBACK_IMAGES = {
+      logo: "https://placehold.co/220x220/0d1d36/f3cf7a?text=HIPORTAL",
+      headerLogo: "https://placehold.co/96x96/0d1d36/f3cf7a?text=HP",
+      profile: "https://placehold.co/160x160/0d1d36/f3cf7a?text=Profil",
+      qris: "https://placehold.co/320x320/ffffff/071224?text=QRIS+HIPORTAL",
+      gallery: "https://placehold.co/600x360/13294a/f3cf7a?text=Foto+Kegiatan"
+    };
+
     const DEFAULT_STATE = {
       clubName: "HIPORTAL",
       clubSub: "VOLLEYBALL CLUB • KALIPAN",
       tagline: "Informasi jadwal, program kerja, galeri kegiatan, donasi QRIS, pengumuman, dan diskusi komunitas dalam satu genggaman.",
-      logoUrl: "https://placehold.co/220x220/0d1d36/f3cf7a?text=HIPORTAL",
-      profileUrl: "https://placehold.co/160x160/0d1d36/f3cf7a?text=Profil",
-      qrisUrl: "https://placehold.co/320x320/ffffff/071224?text=QRIS+HIPORTAL",
+      logoUrl: FALLBACK_IMAGES.logo,
+      profileUrl: FALLBACK_IMAGES.profile,
+      qrisUrl: FALLBACK_IMAGES.qris,
       qrisMerchant: "HIPORTAL KALIPAN",
       qrisNote: "Dukungan Anda membantu pengadaan bola, net, dan pembinaan atlet.",
       bankName: "BRI",
@@ -943,7 +1005,8 @@
         title: "Jadwal Latihan & Pertandingan Berikutnya",
         dateTime: "Sabtu, 16 Jan  |  16:00 WIB",
         location: "GOR Bambu Runcing, Temanggung",
-        subtitle: "Latihan Rutin & Sparring Internal"
+        subtitle: "Latihan Rutin & Sparring Internal",
+        description: "Seluruh anggota diharapkan hadir 15 menit lebih awal untuk pemanasan bersama dan membawa perlengkapan latihan."
       },
       schedules: [
         { title: "Latihan Rutin & Teknik Dasar", date: "Selasa, 12 Jan • 16:00 WIB", place: "Lapangan Kalipan" },
@@ -992,10 +1055,61 @@
 
     let state = loadState();
     let tickerIdx = 0;
+    let infoModalIdx = 0;
     let editorUnlocked = false;
+    let fbApp = null;
     let fbDb = null;
     let fbUnsubChat = null;
     let fbUnsubState = null;
+    const warnedBrokenUrls = new Set();
+
+    function isValidImageUrl(url) {
+      if (typeof url !== "string") return false;
+      const trimmed = url.trim();
+      if (!trimmed) return false;
+      if (trimmed.startsWith("data:image/")) return true;
+      try {
+        const parsed = new URL(trimmed);
+        return parsed.protocol === "https:" || parsed.protocol === "http:";
+      } catch {
+        return false;
+      }
+    }
+
+    function applyImageWithFallback(imgEl, rawUrl, fallbackUrl, label, fallbackTextEl) {
+      if (!imgEl) return;
+      const valid = isValidImageUrl(rawUrl);
+      const targetSrc = valid ? rawUrl.trim() : fallbackUrl;
+
+      if (!valid && rawUrl && String(rawUrl).trim() && !warnedBrokenUrls.has(`${label}:${rawUrl}`)) {
+        warnedBrokenUrls.add(`${label}:${rawUrl}`);
+        showToast(`Peringatan: URL ${label} tidak valid, dikembalikan ke default.`);
+      }
+
+      imgEl.onerror = function () {
+        imgEl.onerror = null;
+        imgEl.src = fallbackUrl;
+        imgEl.classList.remove("hidden");
+        imgEl.style.display = "block";
+        if (fallbackTextEl) fallbackTextEl.classList.add("hidden");
+        const key = `${label}:${rawUrl}`;
+        if (!warnedBrokenUrls.has(key)) {
+          warnedBrokenUrls.add(key);
+          showToast(`Peringatan: Gambar ${label} gagal dimuat, memakai tampilan default.`);
+        }
+      };
+
+      imgEl.onload = function () {
+        imgEl.classList.remove("hidden");
+        imgEl.style.display = "block";
+        if (fallbackTextEl) fallbackTextEl.classList.add("hidden");
+      };
+
+      imgEl.classList.remove("hidden");
+      imgEl.style.display = "block";
+      if (fallbackTextEl) fallbackTextEl.classList.add("hidden");
+      imgEl.src = targetSrc;
+    }
 
     function loadState() {
       try {
@@ -1003,6 +1117,7 @@
         if (!raw) return structuredClone(DEFAULT_STATE);
         const parsed = JSON.parse(raw);
         const merged = { ...structuredClone(DEFAULT_STATE), ...parsed };
+        merged.hero = { ...structuredClone(DEFAULT_STATE.hero), ...(parsed.hero || {}) };
         if (!merged.cloud || !merged.cloud.firebaseJson) {
           merged.cloud = {
             ...(merged.cloud || {}),
@@ -1025,10 +1140,11 @@
 
     function showToast(msg) {
       const box = document.getElementById("toastBox");
+      if (!box) return;
       box.textContent = msg;
       box.classList.remove("hidden");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => box.classList.add("hidden"), 2600);
+      showToast._t = setTimeout(() => box.classList.add("hidden"), 3200);
     }
 
     // Start Screen -> Masuk Aplikasi
@@ -1036,8 +1152,34 @@
       document.getElementById("startScreen").classList.add("hidden");
       document.getElementById("appShell").classList.remove("hidden");
       renderAll();
-      initCloudIntegrations();
+      lucide.createIcons();
     });
+
+    // Modal Detail Info Utama (full text)
+    window.openInfoDetailModal = function(index) {
+      const list = Array.isArray(state.infos) && state.infos.length ? state.infos : DEFAULT_STATE.infos;
+      infoModalIdx = typeof index === "number" ? index : (tickerIdx % list.length);
+      renderInfoDetailModal();
+      document.getElementById("infoDetailModal").classList.remove("hidden");
+      lucide.createIcons();
+    };
+
+    window.closeInfoDetailModal = function() {
+      document.getElementById("infoDetailModal").classList.add("hidden");
+    };
+
+    window.stepInfoModal = function(delta) {
+      const list = Array.isArray(state.infos) && state.infos.length ? state.infos : DEFAULT_STATE.infos;
+      infoModalIdx = (infoModalIdx + delta + list.length) % list.length;
+      renderInfoDetailModal();
+    };
+
+    function renderInfoDetailModal() {
+      const list = Array.isArray(state.infos) && state.infos.length ? state.infos : DEFAULT_STATE.infos;
+      const safeIdx = ((infoModalIdx % list.length) + list.length) % list.length;
+      document.getElementById("infoModalCounter").textContent = `Info ${safeIdx + 1} dari ${list.length}`;
+      document.getElementById("infoModalFullText").textContent = list[safeIdx];
+    }
 
     // Navigasi Tab
     window.switchTab = function(tabName) {
@@ -1115,6 +1257,7 @@
     function updateTicker() {
       const list = state.infos && state.infos.length ? state.infos : DEFAULT_STATE.infos;
       const el = document.getElementById("infoTickerText");
+      if (!el) return;
       el.classList.remove("ticker-fade");
       void el.offsetWidth;
       el.textContent = list[tickerIdx % list.length];
@@ -1139,38 +1282,73 @@
 
     // Render Seluruh UI
     function renderAll() {
-      document.getElementById("startClubName").textContent = state.clubName;
-      document.getElementById("startSubName").textContent = state.clubSub;
-      document.getElementById("startTagline").textContent = state.tagline;
-      document.getElementById("startLogo").src = state.logoUrl;
+      const hero = { ...DEFAULT_STATE.hero, ...(state.hero || {}) };
+      const infos = Array.isArray(state.infos) && state.infos.length ? state.infos : DEFAULT_STATE.infos;
+      const missions = Array.isArray(state.missions) ? state.missions : DEFAULT_STATE.missions;
+      const roster = Array.isArray(state.roster) ? state.roster : DEFAULT_STATE.roster;
+      const progja = Array.isArray(state.progja) ? state.progja : DEFAULT_STATE.progja;
+      const gallery = Array.isArray(state.gallery) ? state.gallery : DEFAULT_STATE.gallery;
+      const schedules = Array.isArray(state.schedules) ? state.schedules : DEFAULT_STATE.schedules;
+      const announcements = Array.isArray(state.announcements) ? state.announcements : DEFAULT_STATE.announcements;
 
-      document.getElementById("headerTitle").textContent = state.clubName;
-      document.getElementById("headerSubtitle").textContent = state.clubSub;
-      document.getElementById("headerLogo").src = state.logoUrl;
+      document.getElementById("startClubName").textContent = state.clubName || "HIPORTAL";
+      document.getElementById("startSubName").textContent = state.clubSub || DEFAULT_STATE.clubSub;
+      document.getElementById("startTagline").textContent = state.tagline || DEFAULT_STATE.tagline;
 
-      document.getElementById("heroBadge").textContent = state.hero.badge;
-      document.getElementById("heroTitle").textContent = state.hero.title;
-      document.getElementById("heroDateTime").textContent = state.hero.dateTime;
-      document.getElementById("heroLocation").textContent = state.hero.location;
-      document.getElementById("heroSubtitle").textContent = state.hero.subtitle;
+      document.getElementById("headerTitle").textContent = state.clubName || "HIPORTAL";
+      document.getElementById("headerSubtitle").textContent = state.clubSub || DEFAULT_STATE.clubSub;
+
+      const logoUrl = state.logoUrl || FALLBACK_IMAGES.logo;
+      const profileUrl = state.profilePhoto || state.profileUrl || FALLBACK_IMAGES.profile;
+      const qrisUrl = state.qrisUrl || FALLBACK_IMAGES.qris;
+
+      applyImageWithFallback(document.getElementById("startLogo"), logoUrl, FALLBACK_IMAGES.logo, "Logo Utama", document.getElementById("startLogoFallback"));
+      applyImageWithFallback(document.getElementById("headerLogo"), logoUrl, FALLBACK_IMAGES.headerLogo, "Logo Header", document.getElementById("headerLogoFallback"));
+      document.querySelectorAll('img[data-media-role="logo"]').forEach(img => {
+        if (img.id !== "startLogo" && img.id !== "headerLogo") {
+          applyImageWithFallback(img, logoUrl, FALLBACK_IMAGES.logo, "Logo");
+        }
+      });
+
+      applyImageWithFallback(document.getElementById("profilePhoto"), profileUrl, FALLBACK_IMAGES.profile, "Foto Profil", document.getElementById("profilePhotoFallback"));
+      document.querySelectorAll('img[data-media-role="profile"]').forEach(img => {
+        if (img.id !== "profilePhoto") {
+          applyImageWithFallback(img, profileUrl, FALLBACK_IMAGES.profile, "Foto Profil");
+        }
+      });
+
+      applyImageWithFallback(document.getElementById("qrisImage"), qrisUrl, FALLBACK_IMAGES.qris, "QRIS");
+
+      // Beranda Jadwal Terdekat
+      document.getElementById("heroBadge").textContent = hero.badge;
+      document.getElementById("heroTitle").textContent = hero.title;
+      document.getElementById("heroDateTime").textContent = hero.dateTime;
+      document.getElementById("heroLocation").textContent = hero.location;
+      document.getElementById("heroSubtitle").textContent = hero.subtitle;
+
+      // Tab Jadwal -> Kartu Detail Jadwal Terdekat
+      document.getElementById("schedHeroBadge").textContent = hero.badge;
+      document.getElementById("schedHeroTitle").textContent = hero.title;
+      document.getElementById("schedHeroSubtitle").textContent = hero.subtitle;
+      document.getElementById("schedHeroDateTime").textContent = hero.dateTime;
+      document.getElementById("schedHeroLocation").textContent = hero.location;
+      document.getElementById("schedHeroDesc").textContent = hero.description || "Belum ada deskripsi tambahan untuk jadwal ini.";
 
       updateTicker();
 
-      // Info list
-      document.getElementById("infoListContainer").innerHTML = state.infos.map((txt, i) => `
-        <div class="gold-glow-card rounded-2xl p-3.5 flex items-center gap-3">
+      document.getElementById("infoListContainer").innerHTML = infos.map((txt, i) => `
+        <button type="button" onclick="openInfoDetailModal(${i})" class="w-full text-left gold-glow-card rounded-2xl p-3.5 flex items-center gap-3 cursor-pointer hover:brightness-110 transition">
           <span class="w-7 h-7 rounded-lg bg-amber-400/15 text-amber-300 font-bold text-xs flex items-center justify-center shrink-0">${i + 1}</span>
-          <p class="text-sm text-slate-100">${escapeHtml(txt)}</p>
-        </div>
+          <p class="flex-1 text-sm text-slate-100 break-words">${escapeHtml(txt)}</p>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-amber-300 shrink-0"></i>
+        </button>
       `).join("");
 
-      // Profile & Visi Misi
-      document.getElementById("profilePhoto").src = state.profileUrl;
-      document.getElementById("profileName").textContent = state.clubName + " Volleyball Club";
-      document.getElementById("profileAddress").textContent = state.address;
-      document.getElementById("visionText").textContent = state.vision;
-      document.getElementById("missionList").innerHTML = state.missions.map(m => `<li>${escapeHtml(m)}</li>`).join("");
-      document.getElementById("rosterContainer").innerHTML = state.roster.map(r => `
+      document.getElementById("profileName").textContent = (state.clubName || "HIPORTAL") + " Volleyball Club";
+      document.getElementById("profileAddress").textContent = state.address || DEFAULT_STATE.address;
+      document.getElementById("visionText").textContent = state.vision || DEFAULT_STATE.vision;
+      document.getElementById("missionList").innerHTML = missions.map(m => `<li>${escapeHtml(m)}</li>`).join("");
+      document.getElementById("rosterContainer").innerHTML = roster.map(r => `
         <div class="flex items-center justify-between bg-[#071224] border border-amber-400/15 rounded-xl px-3 py-2">
           <div>
             <p class="text-xs font-bold text-white">${escapeHtml(r.name)}</p>
@@ -1180,27 +1358,33 @@
         </div>
       `).join("");
 
-      // Progja
-      document.getElementById("progjaContainer").innerHTML = state.progja.map(p => `
+      document.getElementById("progjaContainer").innerHTML = progja.map(p => `
         <div class="gold-glow-card rounded-2xl p-3.5 flex items-center justify-between gap-2">
           <p class="text-sm font-bold text-white">${escapeHtml(p.title)}</p>
           <span class="text-[10px] font-bold uppercase px-2.5 py-1 rounded-lg bg-amber-400/15 text-amber-300 border border-amber-400/30 shrink-0">${escapeHtml(p.status)}</span>
         </div>
       `).join("");
 
-      // Gallery
-      document.getElementById("galleryContainer").innerHTML = state.gallery.map(g => `
-        <div class="gold-glow-card rounded-2xl overflow-hidden">
-          <img src="${escapeAttr(g.url)}" onerror="this.src='https://placehold.co/600x360/13294a/f3cf7a?text=Foto+Kegiatan'" alt="${escapeAttr(g.title)}" class="w-full h-44 object-cover" />
-          <div class="p-3.5">
-            <p class="font-display font-bold text-sm text-white">${escapeHtml(g.title)}</p>
-            <p class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(g.date || "")}</p>
+      document.getElementById("galleryContainer").innerHTML = gallery.map((g, idx) => {
+        const safeUrl = isValidImageUrl(g.url) ? g.url.trim() : FALLBACK_IMAGES.gallery;
+        return `
+          <div class="gold-glow-card rounded-2xl overflow-hidden">
+            <img
+              id="galleryImg-${idx}"
+              src="${escapeAttr(safeUrl)}"
+              alt="${escapeAttr(g.title)}"
+              class="block w-full h-44 object-cover"
+              onerror="this.onerror=null;this.src='${FALLBACK_IMAGES.gallery}';"
+            />
+            <div class="p-3.5">
+              <p class="font-display font-bold text-sm text-white">${escapeHtml(g.title)}</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(g.date || "")}</p>
+            </div>
           </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
 
-      // Schedules
-      document.getElementById("scheduleContainer").innerHTML = state.schedules.map(s => `
+      document.getElementById("scheduleContainer").innerHTML = schedules.map(s => `
         <div class="gold-glow-card rounded-2xl p-3.5 space-y-1">
           <p class="font-display font-bold text-sm text-white">${escapeHtml(s.title)}</p>
           <p class="text-xs text-amber-200">${escapeHtml(s.date)}</p>
@@ -1208,8 +1392,7 @@
         </div>
       `).join("");
 
-      // Announcements
-      document.getElementById("announcementsContainer").innerHTML = state.announcements.map(a => `
+      document.getElementById("announcementsContainer").innerHTML = announcements.map(a => `
         <div class="gold-glow-card rounded-2xl p-3.5 space-y-1">
           <div class="flex items-center justify-between gap-2">
             <p class="font-display font-bold text-sm text-amber-300">${escapeHtml(a.title)}</p>
@@ -1219,19 +1402,16 @@
         </div>
       `).join("");
 
-      // QRIS & Transfer Bank
-      document.getElementById("qrisImage").src = state.qrisUrl;
-      document.getElementById("qrisMerchant").textContent = state.qrisMerchant;
-      document.getElementById("qrisNote").textContent = state.qrisNote;
+      document.getElementById("qrisMerchant").textContent = state.qrisMerchant || DEFAULT_STATE.qrisMerchant;
+      document.getElementById("qrisNote").textContent = state.qrisNote || DEFAULT_STATE.qrisNote;
       document.getElementById("bankNameDisplay").textContent = state.bankName || "BRI";
       document.getElementById("bankAccountDisplay").textContent = state.bankAccount || "0000-0000-0000-000";
       document.getElementById("bankHolderDisplay").textContent = state.bankHolder || "HIPORTAL KALIPAN";
 
-      // Latest News on Home
-      if (state.gallery.length) {
-        document.getElementById("latestNewsTitle").textContent = state.gallery[0].title;
-        document.getElementById("latestNewsMeta").textContent = state.gallery[0].date || "Dokumentasi Terbaru";
-        document.getElementById("latestNewsThumb").src = state.gallery[0].url;
+      if (gallery.length) {
+        document.getElementById("latestNewsTitle").textContent = gallery[0].title;
+        document.getElementById("latestNewsMeta").textContent = gallery[0].date || "Dokumentasi Terbaru";
+        applyImageWithFallback(document.getElementById("latestNewsThumb"), gallery[0].url, FALLBACK_IMAGES.gallery, "Foto Kabar Terbaru");
       }
 
       renderChats();
@@ -1240,7 +1420,8 @@
 
     function renderChats() {
       const box = document.getElementById("chatMessages");
-      box.innerHTML = state.chats.map(c => `
+      if (!box) return;
+      box.innerHTML = (state.chats || []).map(c => `
         <div class="bg-[#071224] border border-amber-400/15 rounded-xl p-2.5">
           <div class="flex items-center justify-between text-[10px] mb-1">
             <span class="font-bold text-amber-300">${escapeHtml(c.sender)}</span>
@@ -1252,19 +1433,20 @@
       box.scrollTop = box.scrollHeight;
     }
 
-    // Editor Populate & Save
     function populateEditorFields() {
       document.getElementById("edClubName").value = state.clubName;
       document.getElementById("edClubSub").value = state.clubSub;
-      document.getElementById("edLogoUrl").value = state.logoUrl;
-      document.getElementById("edProfileUrl").value = state.profileUrl;
-      document.getElementById("edQrisUrl").value = state.qrisUrl;
+      document.getElementById("edLogoUrl").value = state.logoUrl || "";
+      document.getElementById("edProfileUrl").value = state.profilePhoto || state.profileUrl || "";
+      document.getElementById("edQrisUrl").value = state.qrisUrl || "";
       document.getElementById("edVision").value = state.vision;
-      document.getElementById("edMission").value = state.missions.join("\n");
-      document.getElementById("edInfos").value = state.infos.join("\n");
-      document.getElementById("edHeroTitle").value = state.hero.title;
-      document.getElementById("edHeroDate").value = state.hero.dateTime;
-      document.getElementById("edHeroLoc").value = state.hero.location;
+      document.getElementById("edMission").value = (state.missions || []).join("\n");
+      document.getElementById("edInfos").value = (state.infos || []).join("\n");
+      document.getElementById("edHeroTitle").value = state.hero.title || "";
+      document.getElementById("edHeroSubtitle").value = state.hero.subtitle || "";
+      document.getElementById("edHeroDate").value = state.hero.dateTime || "";
+      document.getElementById("edHeroLoc").value = state.hero.location || "";
+      document.getElementById("edHeroDesc").value = state.hero.description || "";
       document.getElementById("edBankName").value = state.bankName || "";
       document.getElementById("edBankAccount").value = state.bankAccount || "";
       document.getElementById("edBankHolder").value = state.bankHolder || "";
@@ -1274,8 +1456,7 @@
     }
 
     function renderEditorLists() {
-      // Progja: Edit & Hapus
-      document.getElementById("edProgjaList").innerHTML = state.progja.map((p, i) => `
+      document.getElementById("edProgjaList").innerHTML = (state.progja || []).map((p, i) => `
         <div class="bg-[#071224] border border-amber-400/20 rounded-xl p-2.5 flex items-center justify-between gap-2">
           <div class="min-w-0">
             <p class="text-xs font-bold text-white truncate">${escapeHtml(p.title)}</p>
@@ -1288,8 +1469,7 @@
         </div>
       `).join("") || `<p class="text-[11px] text-slate-400">Belum ada program kerja.</p>`;
 
-      // Roster: Edit & Hapus (tanpa batas anggota)
-      document.getElementById("edRosterList").innerHTML = state.roster.map((r, i) => `
+      document.getElementById("edRosterList").innerHTML = (state.roster || []).map((r, i) => `
         <div class="bg-[#071224] border border-amber-400/20 rounded-xl p-2.5 flex items-center justify-between gap-2">
           <div class="min-w-0">
             <p class="text-xs font-bold text-white truncate">${escapeHtml(r.name)} <span class="text-amber-300">${escapeHtml(r.num)}</span></p>
@@ -1302,8 +1482,7 @@
         </div>
       `).join("") || `<p class="text-[11px] text-slate-400">Belum ada pemain.</p>`;
 
-      // Pengumuman: Edit & Hapus
-      document.getElementById("edAnnList").innerHTML = state.announcements.map((a, i) => `
+      document.getElementById("edAnnList").innerHTML = (state.announcements || []).map((a, i) => `
         <div class="bg-[#071224] border border-amber-400/20 rounded-xl p-2.5 flex items-start justify-between gap-2">
           <div class="min-w-0">
             <p class="text-xs font-bold text-amber-300 truncate">${escapeHtml(a.title)}</p>
@@ -1316,7 +1495,6 @@
         </div>
       `).join("") || `<p class="text-[11px] text-slate-400">Belum ada pengumuman.</p>`;
 
-      // Donasi: Antrean Konfirmasi + Riwayat
       state.pendingDonations = state.pendingDonations || [];
       state.donations = state.donations || [];
       const badgeEl = document.getElementById("edPendingBadge");
@@ -1357,33 +1535,131 @@
 
       document.getElementById("edDonationList").innerHTML =
         (pendingHtml + approvedHtml) || `<p class="text-[11px] text-slate-400">Belum ada catatan donasi.</p>`;
+        // Daftar Jadwal Lainnya: Edit & Hapus
+      state.schedules = Array.isArray(state.schedules) ? state.schedules : [];
+      const edSchedEl = document.getElementById("edScheduleList");
+      if (edSchedEl) {
+        edSchedEl.innerHTML = state.schedules.map((s, i) => `
+          <div class="bg-[#071224] border border-amber-400/20 rounded-xl p-2.5 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-white truncate">${escapeHtml(s.title)}</p>
+              <p class="text-[10px] text-amber-300 truncate">${escapeHtml(s.date)}</p>
+              <p class="text-[10px] text-slate-400 truncate">${escapeHtml(s.place)}</p>
+            </div>
+            <div class="flex gap-1 shrink-0">
+              <button type="button" onclick="editScheduleItem(${i})" class="px-2 py-1 rounded bg-amber-400/20 text-amber-200 text-[10px] font-bold cursor-pointer">Edit</button>
+              <button type="button" onclick="deleteScheduleItem(${i})" class="px-2 py-1 rounded bg-rose-500/20 text-rose-200 text-[10px] font-bold cursor-pointer">Hapus</button>
+            </div>
+          </div>
+        `).join("") || `<p class="text-[11px] text-slate-400">Belum ada jadwal lainnya.</p>`;
+      }
     }
+// CRUD Daftar Jadwal Lainnya
+    window.addScheduleItem = async function() {
+      const title = document.getElementById("edSchedTitle").value.trim();
+      const date = document.getElementById("edSchedDate").value.trim();
+      const place = document.getElementById("edSchedPlace").value.trim();
+      if (!title || !date || !place) {
+        showToast("Lengkapi Nama Kegiatan, Tanggal & Jam, serta Lokasi.");
+        return;
+      }
+      state.schedules = Array.isArray(state.schedules) ? state.schedules : [];
+      state.schedules.push({ title, date, place });
+      document.getElementById("edSchedTitle").value = "";
+      document.getElementById("edSchedDate").value = "";
+      document.getElementById("edSchedPlace").value = "";
+      saveLocalState();
+      renderAll();
+      renderEditorLists();
+      await syncStateToFirebase();
+      showToast("Jadwal ditambahkan & disinkronkan");
+    };
 
-    window.saveBrandFromEditor = async function() {
-      state.clubName = document.getElementById("edClubName").value.trim() || "HIPORTAL";
-      state.clubSub = document.getElementById("edClubSub").value.trim() || state.clubSub;
-      state.logoUrl = document.getElementById("edLogoUrl").value.trim() || state.logoUrl;
-      state.profileUrl = document.getElementById("edProfileUrl").value.trim() || state.profileUrl;
-      state.qrisUrl = document.getElementById("edQrisUrl").value.trim() || state.qrisUrl;
-      state.vision = document.getElementById("edVision").value.trim() || state.vision;
-      state.missions = document.getElementById("edMission").value.split("\n").map(s => s.trim()).filter(Boolean);
+    window.editScheduleItem = async function(index) {
+      const item = (state.schedules || [])[index];
+      if (!item) return;
+      const title = prompt("Edit Nama Kegiatan:", item.title);
+      if (title === null) return;
+      const date = prompt("Edit Hari/Tanggal & Jam:", item.date);
+      if (date === null) return;
+      const place = prompt("Edit Lokasi:", item.place);
+      if (place === null) return;
+      state.schedules[index] = {
+        title: title.trim() || item.title,
+        date: date.trim() || item.date,
+        place: place.trim() || item.place
+      };
+      saveLocalState();
+      renderAll();
+      renderEditorLists();
+      await syncStateToFirebase();
+      showToast("Jadwal diperbarui");
+    };
+
+    window.deleteScheduleItem = async function(index) {
+      if (!Array.isArray(state.schedules)) return;
+      state.schedules.splice(index, 1);
+      saveLocalState();
+      renderAll();
+      renderEditorLists();
+      await syncStateToFirebase();
+      showToast("Jadwal dihapus");
+    };
+
+    window.saveSchedulesFromEditor = async function() {
       saveLocalState();
       await syncStateToFirebase();
       renderAll();
-      showToast("Profil & media tersimpan");
+      renderEditorLists();
+      showToast("Daftar jadwal berhasil disimpan ke Firebase");
+    };
+    window.saveBrandFromEditor = async function() {
+      const nextLogo = document.getElementById("edLogoUrl").value.trim();
+      const nextProfile = document.getElementById("edProfileUrl").value.trim();
+      const nextQris = document.getElementById("edQrisUrl").value.trim();
+
+      if (nextLogo && !isValidImageUrl(nextLogo)) {
+        showToast("Peringatan: URL Logo tidak valid. Gunakan link http(s) atau data:image.");
+        return;
+      }
+      if (nextProfile && !isValidImageUrl(nextProfile)) {
+        showToast("Peringatan: URL Foto Profil tidak valid. Gunakan link http(s) atau data:image.");
+        return;
+      }
+      if (nextQris && !isValidImageUrl(nextQris)) {
+        showToast("Peringatan: URL QRIS tidak valid. Gunakan link http(s) atau data:image.");
+        return;
+      }
+
+      state.clubName = document.getElementById("edClubName").value.trim() || "HIPORTAL";
+      state.clubSub = document.getElementById("edClubSub").value.trim() || state.clubSub;
+      state.logoUrl = nextLogo || FALLBACK_IMAGES.logo;
+      state.profilePhoto = nextProfile || FALLBACK_IMAGES.profile;
+      state.profileUrl = state.profilePhoto;
+      state.qrisUrl = nextQris || FALLBACK_IMAGES.qris;
+      state.vision = document.getElementById("edVision").value.trim() || state.vision;
+      state.missions = document.getElementById("edMission").value.split("\n").map(s => s.trim()).filter(Boolean);
+
+      saveLocalState();
+      renderAll();
+      await syncStateToFirebase();
+      showToast("Profil & media tersimpan dan disinkronkan");
     };
 
     window.saveInfoScheduleFromEditor = async function() {
       const lines = document.getElementById("edInfos").value.split("\n").map(s => s.trim()).filter(Boolean);
       if (lines.length) state.infos = lines;
+      state.hero = state.hero || { ...DEFAULT_STATE.hero };
       state.hero.title = document.getElementById("edHeroTitle").value.trim() || state.hero.title;
+      state.hero.subtitle = document.getElementById("edHeroSubtitle").value.trim() || DEFAULT_STATE.hero.subtitle;
       state.hero.dateTime = document.getElementById("edHeroDate").value.trim() || state.hero.dateTime;
       state.hero.location = document.getElementById("edHeroLoc").value.trim() || state.hero.location;
+      state.hero.description = document.getElementById("edHeroDesc").value.trim();
       tickerIdx = 0;
       saveLocalState();
-      await syncStateToFirebase();
       renderAll();
-      showToast("Info & jadwal diperbarui");
+      await syncStateToFirebase();
+      showToast("Info & jadwal terdekat diperbarui");
     };
 
     window.addProgjaItem = async function() {
@@ -1393,9 +1669,9 @@
       state.progja.unshift({ title, status });
       document.getElementById("edProgjaTitle").value = "";
       saveLocalState();
-      await syncStateToFirebase();
       renderAll();
       renderEditorLists();
+      await syncStateToFirebase();
       showToast("Program kerja ditambahkan");
     };
 
@@ -1411,22 +1687,21 @@
         status: newStatus.trim() || item.status
       };
       saveLocalState();
-      await syncStateToFirebase();
       renderAll();
       renderEditorLists();
+      await syncStateToFirebase();
       showToast("Program kerja diperbarui");
     };
 
     window.deleteProgjaItem = async function(index) {
       state.progja.splice(index, 1);
       saveLocalState();
-      await syncStateToFirebase();
       renderAll();
       renderEditorLists();
+      await syncStateToFirebase();
       showToast("Program kerja dihapus");
     };
 
-    // Roster CRUD (tanpa batas anggota)
     window.addRosterItem = async function() {
       const name = document.getElementById("edRosterName").value.trim();
       const role = document.getElementById("edRosterRole").value.trim() || "Pemain";
@@ -1437,9 +1712,9 @@
       document.getElementById("edRosterRole").value = "";
       document.getElementById("edRosterNum").value = "";
       saveLocalState();
-      await syncStateToFirebase();
       renderAll();
       renderEditorLists();
+      await syncStateToFirebase();
       showToast("Pemain ditambahkan ke roster");
     };
 
@@ -1458,18 +1733,18 @@
         num: num.trim() || item.num
       };
       saveLocalState();
-      await syncStateToFirebase();
       renderAll();
       renderEditorLists();
+      await syncStateToFirebase();
       showToast("Data pemain diperbarui");
     };
 
     window.deleteRosterItem = async function(index) {
       state.roster.splice(index, 1);
       saveLocalState();
-      await syncStateToFirebase();
       renderAll();
       renderEditorLists();
+      await syncStateToFirebase();
       showToast("Pemain dihapus dari roster");
     };
 
@@ -1477,12 +1752,16 @@
       const title = document.getElementById("edGalleryTitle").value.trim();
       const url = document.getElementById("edGalleryUrl").value.trim();
       if (!title || !url) return;
+      if (!isValidImageUrl(url)) {
+        showToast("Peringatan: URL Foto Kegiatan tidak valid.");
+        return;
+      }
       state.gallery.unshift({ title, url, date: new Date().toLocaleDateString("id-ID") });
       document.getElementById("edGalleryTitle").value = "";
       document.getElementById("edGalleryUrl").value = "";
       saveLocalState();
-      await syncStateToFirebase();
       renderAll();
+      await syncStateToFirebase();
       showToast("Foto kegiatan ditambahkan");
     };
 
@@ -1499,9 +1778,9 @@
       document.getElementById("edAnnBody").value = "";
       document.getElementById("notifBadge").classList.remove("hidden");
       saveLocalState();
-      await syncStateToFirebase();
       renderAll();
       renderEditorLists();
+      await syncStateToFirebase();
 
       if ("Notification" in window && Notification.permission === "granted") {
         new Notification(title, { body });
@@ -1522,18 +1801,18 @@
         body: body.trim() || item.body
       };
       saveLocalState();
-      await syncStateToFirebase();
       renderAll();
       renderEditorLists();
+      await syncStateToFirebase();
       showToast("Pengumuman diperbarui");
     };
 
     window.deleteAnnouncementItem = async function(index) {
       state.announcements.splice(index, 1);
       saveLocalState();
-      await syncStateToFirebase();
       renderAll();
       renderEditorLists();
+      await syncStateToFirebase();
       showToast("Pengumuman dihapus");
     };
 
@@ -1591,11 +1870,10 @@
       state = { ...loadState(), cloud: state.cloud };
       if (fbDb) {
         try {
-          const { getDoc } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
           const snap = await getDoc(doc(fbDb, "hiportal_config", "main"));
           if (snap.exists()) {
             const remote = snap.data();
-            state = { ...state, ...remote, cloud: state.cloud };
+            state = { ...state, ...remote, hero: { ...DEFAULT_STATE.hero, ...(remote.hero || {}) }, cloud: state.cloud };
             saveLocalState();
           }
         } catch (err) {
@@ -1616,9 +1894,9 @@
       pushDonationToBell(item.name, item.amount);
 
       saveLocalState();
-      await syncStateToFirebase();
       renderAll();
       renderEditorLists();
+      await syncStateToFirebase();
       showToast(`Donasi ${item.name} dikonfirmasi & tampil di lonceng!`);
     };
 
@@ -1628,9 +1906,9 @@
       state.pendingDonations.splice(index, 1);
       removeDonationAnnouncements(removed);
       saveLocalState();
-      await syncStateToFirebase();
       renderAll();
       renderEditorLists();
+      await syncStateToFirebase();
       showToast("Antrean konfirmasi donasi & notifikasi lonceng dihapus");
     };
 
@@ -1660,9 +1938,9 @@
       document.getElementById("edDonorName").value = "";
       document.getElementById("edDonorAmount").value = "";
       saveLocalState();
-      await syncStateToFirebase();
       renderAll();
       renderEditorLists();
+      await syncStateToFirebase();
       showToast("Informasi donasi ditambahkan");
     };
 
@@ -1672,9 +1950,9 @@
       state.donations.splice(index, 1);
       removeDonationAnnouncements(removed);
       saveLocalState();
-      await syncStateToFirebase();
       renderAll();
       renderEditorLists();
+      await syncStateToFirebase();
       showToast("Informasi donasi & notifikasi lonceng dihapus");
     };
 
@@ -1683,8 +1961,8 @@
       state.bankAccount = document.getElementById("edBankAccount").value.trim() || "0000-0000-0000-000";
       state.bankHolder = document.getElementById("edBankHolder").value.trim() || "HIPORTAL KALIPAN";
       saveLocalState();
-      await syncStateToFirebase();
       renderAll();
+      await syncStateToFirebase();
       showToast("Informasi rekening bank tersimpan");
     };
 
@@ -1711,7 +1989,6 @@
       showToast("Konfigurasi cloud disimpan");
     };
 
-    // Chat Publik (Firebase + Fallback Lokal)
     window.sendChatMessage = async function(e) {
       e.preventDefault();
       const sender = (document.getElementById("chatSender").value.trim() || "Anggota");
@@ -1740,7 +2017,6 @@
       document.getElementById("chatInput").value = "";
     };
 
-    // Search Modal
     window.openSearchModal = function() {
       document.getElementById("searchModal").classList.remove("hidden");
       document.getElementById("searchInput").value = "";
@@ -1765,7 +2041,6 @@
         : `<p class="text-slate-400 p-2">Tidak ada hasil.</p>`;
     };
 
-    // OneSignal Permission
     window.requestOneSignalPermission = function() {
       if (window.OneSignalDeferred) {
         window.OneSignalDeferred.push(async function(OneSignal) {
@@ -1786,28 +2061,27 @@
       try {
         const clean = structuredClone(state);
         delete clean.chats;
-        await setDoc(doc(fbDb, "hiportal_config", "main"), clean);
+        clean.profileUrl = clean.profilePhoto || clean.profileUrl;
+        await setDoc(doc(fbDb, "hiportal_config", "main"), clean, { merge: true });
       } catch (err) {
         console.warn("Gagal sync config Firebase:", err);
       }
     }
 
     function initCloudIntegrations() {
-      // OneSignal Init
-      if (state.cloud.oneSignalAppId && window.OneSignalDeferred) {
+      if (state.cloud && state.cloud.oneSignalAppId && window.OneSignalDeferred) {
         window.OneSignalDeferred.push(async function(OneSignal) {
           await OneSignal.init({ appId: state.cloud.oneSignalAppId });
         });
       }
 
-      // Firebase Init
-      if (!state.cloud.firebaseJson) return;
+      if (!state.cloud || !state.cloud.firebaseJson) return;
       try {
         const cfg = JSON.parse(state.cloud.firebaseJson);
-        const app = initializeApp(cfg);
-        const auth = getAuth(app);
+        fbApp = getApps().length ? getApps()[0] : initializeApp(cfg);
+        const auth = getAuth(fbApp);
         signInAnonymously(auth).catch(() => {});
-        fbDb = getFirestore(app);
+        fbDb = getFirestore(fbApp);
 
         document.getElementById("firebaseStatusDot").className = "w-2 h-2 rounded-full bg-emerald-400";
         document.getElementById("firebaseStatusText").textContent = "Terhubung Firebase";
@@ -1830,9 +2104,13 @@
           if (snap.exists()) {
             const remote = snap.data();
             const prevAnnLen = (state.announcements || []).length;
+            const resolvedProfile = remote.profilePhoto || remote.profileUrl || state.profilePhoto || state.profileUrl;
             state = {
               ...state,
               ...remote,
+              hero: { ...DEFAULT_STATE.hero, ...(remote.hero || {}) },
+              profilePhoto: resolvedProfile,
+              profileUrl: resolvedProfile,
               announcements: Array.isArray(remote.announcements) ? remote.announcements : [],
               donations: Array.isArray(remote.donations) ? remote.donations : [],
               pendingDonations: Array.isArray(remote.pendingDonations) ? remote.pendingDonations : [],
@@ -1863,8 +2141,11 @@
       return String(str ?? "").replace(/"/g, "&quot;");
     }
 
-    // Render awal ikon
-    lucide.createIcons();
+    document.addEventListener("DOMContentLoaded", () => {
+      renderAll();
+      initCloudIntegrations();
+      lucide.createIcons();
+    });
   </script>
 </body>
 </html>
