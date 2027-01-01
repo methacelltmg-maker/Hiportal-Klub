@@ -661,6 +661,7 @@
             <button type="button" onclick="switchEditorTab('ed-notif')" class="ed-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#0d1d36] text-slate-200 border border-amber-400/20 shrink-0 cursor-pointer">Pengumuman</button>
             <button type="button" onclick="switchEditorTab('ed-donate')" class="ed-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#0d1d36] text-slate-200 border border-amber-400/20 shrink-0 cursor-pointer">Donasi</button>
             <button type="button" onclick="switchEditorTab('ed-cloud')" class="ed-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#0d1d36] text-slate-200 border border-amber-400/20 shrink-0 cursor-pointer">Firebase &amp; OneSignal</button>
+            <button type="button" onclick="switchEditorTab('ed-sensor')" class="ed-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#0d1d36] text-slate-200 border border-amber-400/20 shrink-0 cursor-pointer">Sensor Kata</button>
           </div>
 
           <!-- ED-BRAND -->
@@ -831,6 +832,33 @@
               Simpan &amp; Hubungkan
             </button>
           </div>
+          <!-- ED-SENSOR (Hanya muncul di Menu Editor saat editorUnlocked aktif) -->
+          <div id="ed-sensor" class="ed-panel hidden gold-glow-card rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="font-display font-bold text-sm text-amber-300">Sensor Kata Kasar (Realtime)</h4>
+              <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-400/15 text-amber-300 border border-amber-400/30">
+                2 Lapis
+              </span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Kata bawaan (ID, gaul, Jawa + <code class="text-amber-300">asu, sikak, tai, taek</code>) otomatis aktif. Tambahkan atau hapus kata terlarang tambahan di bawah ini (pisahkan dengan koma).
+            </p>
+            <label class="block text-xs text-slate-300">Daftar Kata Sensor Tambahan (`badWords`)
+              <textarea
+                id="edBadWords"
+                rows="4"
+                placeholder="asu, sikak, tai, taek"
+                class="mt-1 w-full bg-[#071224] border border-amber-400/25 rounded-xl px-3 py-2 text-sm text-white"
+              ></textarea>
+            </label>
+            <button
+              type="button"
+              onclick="saveBadWordsFromEditor()"
+              class="w-full gold-btn font-display font-bold text-sm py-3 rounded-xl cursor-pointer"
+            >
+              Simpan Kata Sensor
+            </button>
+          </div>
         </section>
 
       </main>
@@ -977,6 +1005,7 @@
     };
 
     const DEFAULT_STATE = {
+      badWords: ["asu", "sikak", "tai", "taek"],
       clubName: "HIPORTAL",
       clubSub: "VOLLEYBALL CLUB • KALIPAN",
       tagline: "Informasi jadwal, program kerja, galeri kegiatan, donasi QRIS, pengumuman, dan diskusi komunitas dalam satu genggaman.",
@@ -1417,23 +1446,167 @@
       renderChats();
       lucide.createIcons();
     }
+    const DEFAULT_BAD_WORDS = [
+      // Wajib
+      "asu", "sikak", "tai", "taek",
+      // Bahasa Indonesia & gaul
+      "anjing", "anjir", "anjay", "anjrit", "babi", "bangsat", "bajingan",
+      "bego", "bodoh", "tolol", "goblok", "idiot", "kampret", "keparat",
+      "monyet", "ngentot", "memek", "kontol", "jembut", "pepek", "perek",
+      "lonte", "pecun", "brengsek", "sialan", "setan", "iblis", "kimak",
+      "pantek", "puki", "bencong", "banci",
+      // Bahasa daerah Jawa
+      "asu", "asuu", "ndasmu", "matamu", "cocot", "cangkem", "jancok",
+      "jancuk", "cuk", "cok", "ancuk", "kirik", "bedes", "munyuk", "gatel",
+      "raimu", "mbokne", "diamput", "dancok"
+    ];
 
+    const LEET_MAP = {
+      "0": "o",
+      "1": "i",
+      "!": "i",
+      "3": "e",
+      "4": "a",
+      "@": "a",
+      "5": "s",
+      "$": "s",
+      "7": "t",
+      "8": "b",
+      "9": "g"
+    };
+
+    function parseBadWordsList(raw) {
+      const arr = Array.isArray(raw)
+        ? raw
+        : String(raw || "").split(",");
+      return [...new Set(
+        arr
+          .map(w => String(w || "").trim().toLowerCase())
+          .filter(Boolean)
+      )];
+    }
+
+    function getCombinedBadWords() {
+      const dynamicWords = parseBadWordsList(state.badWords);
+      return [...new Set([
+        ...DEFAULT_BAD_WORDS.map(w => w.toLowerCase()),
+        ...dynamicWords
+      ])];
+    }
+
+    function normalizeLeetChar(ch) {
+      const lower = ch.toLowerCase();
+      return LEET_MAP[lower] || lower;
+    }
+
+    function collapseRepeatedChars(str) {
+      return str.replace(/([a-z])\1+/g, "$1");
+    }
+
+    function sensorKataKasar(text) {
+      const input = String(text ?? "");
+      if (!input.trim()) return input;
+
+      const badWords = getCombinedBadWords().sort((a, b) => b.length - a.length);
+      if (!badWords.length) return input;
+
+      // Bangun pemetaan indeks karakter asli -> karakter ternormalisasi (mengabaikan spasi/tanda baca/leet/pengulangan)
+      const chars = [...input];
+      const normChars = [];
+      const indexMap = [];
+
+      for (let i = 0; i < chars.length; i++) {
+        const ch = chars[i];
+        const mapped = normalizeLeetChar(ch);
+        if (/[a-z]/.test(mapped)) {
+          normChars.push(mapped);
+          indexMap.push(i);
+        }
+      }
+
+      if (!normChars.length) return input;
+
+      const mask = new Array(chars.length).fill(false);
+
+      // Versi collapsed untuk mendeteksi "asuuu" / "taaai"
+      const collapsedChars = [];
+      const collapsedRanges = [];
+      for (let i = 0; i < normChars.length; i++) {
+        const c = normChars[i];
+        const prev = collapsedChars[collapsedChars.length - 1];
+        if (prev && prev.ch === c) {
+          prev.endIdx = indexMap[i];
+        } else {
+          collapsedChars.push({
+            ch: c,
+            startIdx: indexMap[i],
+            endIdx: indexMap[i]
+          });
+        }
+      }
+      const collapsedStr = collapsedChars.map(x => x.ch).join("");
+      const rawNormStr = normChars.join("");
+
+      // 1. Cek kecocokan langsung pada string ternormalisasi (menangkap "a.s.u", "a s u", "4su", "t41")
+      for (const word of badWords) {
+        const cleanWord = word.replace(/[^a-z0-9]/g, "").replace(/([a-z])\1+/g, "$1");
+        if (cleanWord.length < 2) continue;
+
+        let from = 0;
+        while (from <= rawNormStr.length - cleanWord.length) {
+          const found = rawNormStr.indexOf(cleanWord, from);
+          if (found === -1) break;
+          const startOrig = indexMap[found];
+          const endOrig = indexMap[found + cleanWord.length - 1];
+          for (let k = startOrig; k <= endOrig; k++) {
+            if (/[a-z0-9]/i.test(chars[k]) || LEET_MAP[chars[k].toLowerCase()]) {
+              mask[k] = true;
+            }
+          }
+          from = found + 1;
+        }
+
+        // 2. Cek kecocokan pada versi collapsed (menangkap "asuuu", "taaai", "siiikaaak")
+        let cFrom = 0;
+        while (cFrom <= collapsedStr.length - cleanWord.length) {
+          const found = collapsedStr.indexOf(cleanWord, cFrom);
+          if (found === -1) break;
+          const startOrig = collapsedChars[found].startIdx;
+          const endOrig = collapsedChars[found + cleanWord.length - 1].endIdx;
+          for (let k = startOrig; k <= endOrig; k++) {
+            if (/[a-z0-9]/i.test(chars[k]) || LEET_MAP[chars[k].toLowerCase()]) {
+              mask[k] = true;
+            }
+          }
+          cFrom = found + 1;
+        }
+      }
+
+      // Ganti karakter terdeteksi menjadi '*' sesuai jumlah hurufnya
+      return chars
+        .map((ch, idx) => (mask[idx] ? "*" : ch))
+        .join("");
+    }
     function renderChats() {
       const box = document.getElementById("chatMessages");
       if (!box) return;
       box.innerHTML = (state.chats || []).map(c => `
         <div class="bg-[#071224] border border-amber-400/15 rounded-xl p-2.5">
           <div class="flex items-center justify-between text-[10px] mb-1">
-            <span class="font-bold text-amber-300">${escapeHtml(c.sender)}</span>
+            <span class="font-bold text-amber-300">${escapeHtml(sensorKataKasar(c.sender))}</span> 
             <span class="text-slate-400">${escapeHtml(c.time || "")}</span>
           </div>
-          <p class="text-xs text-slate-100 break-words">${escapeHtml(c.text)}</p>
+          <p class="text-xs text-slate-100 break-words">${escapeHtml(sensorKataKasar(c.text))}</p>
         </div>
       `).join("");
       box.scrollTop = box.scrollHeight;
     }
 
     function populateEditorFields() {
+      const edBadWordsEl = document.getElementById("edBadWords");
+if (edBadWordsEl) {
+  edBadWordsEl.value = parseBadWordsList(state.badWords).join(", ");
+}
       document.getElementById("edClubName").value = state.clubName;
       document.getElementById("edClubSub").value = state.clubSub;
       document.getElementById("edLogoUrl").value = state.logoUrl || "";
@@ -1988,12 +2161,22 @@
       initCloudIntegrations();
       showToast("Konfigurasi cloud disimpan");
     };
-
+window.saveBadWordsFromEditor = async function() {
+  const rawInput = document.getElementById("edBadWords")?.value || "";
+  const parsed = parseBadWordsList(rawInput);
+  state.badWords = parsed.length ? parsed : ["asu", "sikak", "tai", "taek"];
+  saveLocalState();
+  renderChats();
+  await syncStateToFirebase();
+  showToast("Daftar kata sensor disimpan & disinkronkan");
+};
     window.sendChatMessage = async function(e) {
       e.preventDefault();
-      const sender = (document.getElementById("chatSender").value.trim() || "Anggota");
-      const text = document.getElementById("chatInput").value.trim();
-      if (!text) return;
+      const rawSender = (document.getElementById("chatSender").value.trim() || "Anggota");
+const rawText = document.getElementById("chatInput").value.trim();
+if (!rawText) return;
+const sender = sensorKataKasar(rawSender);
+const text = sensorKataKasar(rawText);
       const time = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
 
       if (fbDb) {
@@ -2114,6 +2297,8 @@
               announcements: Array.isArray(remote.announcements) ? remote.announcements : [],
               donations: Array.isArray(remote.donations) ? remote.donations : [],
               pendingDonations: Array.isArray(remote.pendingDonations) ? remote.pendingDonations : [],
+              schedules: Array.isArray(remote.schedules) ? remote.schedules : state.schedules,
+              badWords: Array.isArray(remote.badWords) ? parseBadWordsList(remote.badWords) : DEFAULT_STATE.badWords,
               cloud: state.cloud
             };
             saveLocalState();
