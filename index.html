@@ -2348,7 +2348,7 @@ const text = sensorKataKasar(rawText);
     }
     // === FUNGSI PUSH NOTIFIKASI ONESIGNAL & LONCENG CHAT ===
 function kirimPushOneSignal(judul, pesan) {
-  fetch("https://onesignal.com", {
+  fetch("https://api.onesignal.com/notifications", {
     method: "POST",
     headers: {
       "Content-Type": "application/json; charset=utf-8",
@@ -2370,7 +2370,6 @@ function kirimPushOneSignal(judul, pesan) {
   })
   .catch(err => console.error("Gagal kirim OneSignal:", err));
 }
-
 
 function bunyiLoncengChat() {
   try {
