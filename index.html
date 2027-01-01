@@ -530,15 +530,58 @@
           <h3 class="font-display font-bold text-lg text-white">Donasi &amp; QRIS</h3>
           <div class="gold-glow-card rounded-2xl p-4 flex flex-col items-center text-center">
             <p class="text-xs text-amber-300 font-bold uppercase tracking-wider mb-2">Scan QRIS Resmi Klub</p>
-            <img
-              id="qrisImage"
-              src="https://placehold.co/320x320/ffffff/071224?text=QRIS+HIPORTAL"
-              onerror="this.src='https://placehold.co/320x320/ffffff/071224?text=QRIS+HIPORTAL'"
-              alt="QRIS Donasi"
-              class="w-56 h-56 rounded-2xl object-contain bg-white p-2 border-2 border-amber-400/70"
-            />
+            <div class="w-full max-w-[260px] rounded-2xl bg-white p-3 border-2 border-amber-400/70 flex flex-col items-center gap-2">
+              <p class="text-[11px] leading-snug font-extrabold text-[#071224] text-center">
+                SCAN QRIS HIPORTAL mendukung DANA, OVO, GOPAY, SHOPEEPAY &amp; Semua M-Banking
+              </p>
+              <img
+                id="qrisImage"
+                src="https://placehold.co/320x320/ffffff/071224?text=QRIS+HIPORTAL"
+                onerror="this.src='https://placehold.co/320x320/ffffff/071224?text=QRIS+HIPORTAL'"
+                alt="QRIS Donasi"
+                class="w-48 h-48 rounded-xl object-contain bg-white"
+              />
+            </div>
             <p id="qrisMerchant" class="mt-3 font-display font-bold text-sm text-white">HIPORTAL KALIPAN</p>
             <p id="qrisNote" class="text-xs text-slate-300 mt-1">Dukungan Anda membantu pengadaan bola, net, dan pembinaan atlet.</p>
+          </div>
+
+          <!-- Kartu Transfer Bank (Nama Bank, No. Rekening siap salin, Atas Nama) -->
+          <div class="gold-glow-card rounded-2xl p-4 space-y-3">
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-xl bg-amber-400/15 border border-amber-400/35 flex items-center justify-center text-amber-300">
+                <i data-lucide="landmark" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h4 class="font-display font-bold text-sm text-amber-300">Transfer Bank</h4>
+                <p class="text-[11px] text-slate-300">Kirim dukungan langsung melalui rekening resmi</p>
+              </div>
+            </div>
+
+            <div class="bg-[#071224] border border-amber-400/20 rounded-xl p-3 space-y-2.5 text-xs">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-slate-400">Nama Bank</span>
+                <span id="bankNameDisplay" class="font-bold text-white text-right">BRI</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-amber-400/10">
+                <div class="min-w-0">
+                  <span class="block text-slate-400 text-[10px]">Nomor Rekening</span>
+                  <span id="bankAccountDisplay" class="font-mono font-extrabold text-sm text-amber-300 tracking-wide">0000-0000-0000-000</span>
+                </div>
+                <button
+                  type="button"
+                  onclick="copyBankAccount()"
+                  class="shrink-0 gold-btn text-[11px] font-extrabold px-3 py-1.5 rounded-lg flex items-center gap-1 cursor-pointer"
+                >
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  <span>Salin</span>
+                </button>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-amber-400/10">
+                <span class="text-slate-400">Atas Nama</span>
+                <span id="bankHolderDisplay" class="font-bold text-white text-right">HIPORTAL KALIPAN</span>
+              </div>
+            </div>
           </div>
 
           <form onsubmit="submitDonationConfirm(event)" class="gold-glow-card rounded-2xl p-4 space-y-3">
@@ -709,6 +752,23 @@
 
           <!-- ED-DONATE (Tambah Manual & Hapus Informasi Donasi) -->
           <div id="ed-donate" class="ed-panel hidden gold-glow-card rounded-2xl p-4 space-y-3">
+            <!-- Edit Rekening Bank Donasi -->
+            <div class="space-y-2 pb-3 border-b border-amber-400/20">
+              <h4 class="font-display font-bold text-sm text-amber-300">Edit Rekening Bank Donasi</h4>
+              <label class="block text-xs text-slate-300">Nama Bank
+                <input id="edBankName" type="text" placeholder="Contoh: BRI / BCA / Mandiri" class="mt-1 w-full bg-[#071224] border border-amber-400/25 rounded-xl px-3 py-2 text-sm text-white" />
+              </label>
+              <label class="block text-xs text-slate-300">Nomor Rekening
+                <input id="edBankAccount" type="text" placeholder="Contoh: 1234-5678-9012-345" class="mt-1 w-full bg-[#071224] border border-amber-400/25 rounded-xl px-3 py-2 text-sm text-white font-mono" />
+              </label>
+              <label class="block text-xs text-slate-300">Atas Nama
+                <input id="edBankHolder" type="text" placeholder="Contoh: HIPORTAL KALIPAN" class="mt-1 w-full bg-[#071224] border border-amber-400/25 rounded-xl px-3 py-2 text-sm text-white" />
+              </label>
+              <button type="button" onclick="saveBankInfoFromEditor()" class="w-full gold-btn font-display font-bold text-xs py-2.5 rounded-xl cursor-pointer">
+                Simpan Rekening Bank
+              </button>
+            </div>
+
             <div class="flex items-center justify-between gap-2">
               <h4 class="font-display font-bold text-sm text-amber-300">Kelola Informasi &amp; Konfirmasi Donasi</h4>
               <button type="button" onclick="refreshDonationQueue()" class="px-2.5 py-1.5 rounded-xl bg-amber-400/15 border border-amber-400/40 text-amber-200 text-[11px] font-bold flex items-center gap-1 cursor-pointer">
@@ -748,7 +808,7 @@
 
       </main>
 
-      <!-- BOTTOM NAVIGATION (5 Menu Utama Mirip Referensi) -->
+      <!-- BOTTOM NAVIGATION (bottom-0, menu Donasi dihapus, sisi kanan kosong untuk watermark) -->
       <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[460px] z-30 bg-[#081529]/95 backdrop-blur-md border-t border-amber-400/20 px-2 pt-1.5 safe-bottom">
         <div class="grid grid-cols-5 gap-1">
           <button type="button" data-nav="home" onclick="switchTab('home')" class="nav-item flex flex-col items-center py-1.5 rounded-xl text-amber-300 cursor-pointer">
@@ -760,12 +820,6 @@
           <button type="button" data-nav="schedule" onclick="switchTab('schedule')" class="nav-item flex flex-col items-center py-1.5 rounded-xl text-slate-400 cursor-pointer">
             <i data-lucide="calendar-days" class="w-5 h-5"></i>
             <span class="text-[10px] font-semibold mt-0.5">Jadwal</span>
-            <span class="nav-dot w-1.5 h-1.5 rounded-full bg-transparent mt-0.5"></span>
-          </button>
-
-          <button type="button" data-nav="donate" onclick="switchTab('donate')" class="nav-item flex flex-col items-center py-1.5 rounded-xl text-slate-400 cursor-pointer">
-            <i data-lucide="qr-code" class="w-5 h-5"></i>
-            <span class="text-[10px] font-semibold mt-0.5">Donasi</span>
             <span class="nav-dot w-1.5 h-1.5 rounded-full bg-transparent mt-0.5"></span>
           </button>
 
@@ -781,6 +835,9 @@
             <span class="text-[10px] font-semibold mt-0.5">Admin</span>
             <span class="nav-dot w-1.5 h-1.5 rounded-full bg-transparent mt-0.5"></span>
           </button>
+
+          <!-- Kolom kanan sengaja dikosongkan untuk watermark aplikasi lain -->
+          <div aria-hidden="true"></div>
         </div>
       </nav>
     </div>
@@ -846,6 +903,17 @@
     const EDITOR_PASSWORD = "2026";
     const STORAGE_KEY = "hiportal_state_v1";
 
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyBUh2zofs8gCCE1tgOXBsRUYS8W7o2x0WQ",
+      authDomain: "hiportal-volley-ball.firebaseapp.com",
+      databaseURL: "https://hiportal-volley-ball-default-rtdb.firebaseio.com",
+      projectId: "hiportal-volley-ball",
+      storageBucket: "hiportal-volley-ball.firebasestorage.app",
+      messagingSenderId: "788286063404",
+      appId: "1:788286063404:web:9fd17c0745adf3570fa289",
+      measurementId: "G-E6FL738DW7"
+    };
+
     const DEFAULT_STATE = {
       clubName: "HIPORTAL",
       clubSub: "VOLLEYBALL CLUB • KALIPAN",
@@ -855,6 +923,9 @@
       qrisUrl: "https://placehold.co/320x320/ffffff/071224?text=QRIS+HIPORTAL",
       qrisMerchant: "HIPORTAL KALIPAN",
       qrisNote: "Dukungan Anda membantu pengadaan bola, net, dan pembinaan atlet.",
+      bankName: "BRI",
+      bankAccount: "0000-0000-0000-000",
+      bankHolder: "HIPORTAL KALIPAN",
       address: "Kalipan, Temanggung, Jawa Tengah",
       vision: "Menjadi wadah pembinaan bola voli pemuda yang solid, berprestasi, dan berkarakter di tingkat daerah maupun nasional.",
       missions: [
@@ -914,7 +985,7 @@
         { sender: "Admin HIPORTAL", text: "Selamat datang di Chat Publik HIPORTAL Kalipan!", time: "09:00" }
       ],
       cloud: {
-        firebaseJson: "",
+        firebaseJson: JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2),
         oneSignalAppId: ""
       }
     };
@@ -930,7 +1001,15 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return structuredClone(DEFAULT_STATE);
-        return { ...structuredClone(DEFAULT_STATE), ...JSON.parse(raw) };
+        const parsed = JSON.parse(raw);
+        const merged = { ...structuredClone(DEFAULT_STATE), ...parsed };
+        if (!merged.cloud || !merged.cloud.firebaseJson) {
+          merged.cloud = {
+            ...(merged.cloud || {}),
+            firebaseJson: JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2)
+          };
+        }
+        return merged;
       } catch {
         return structuredClone(DEFAULT_STATE);
       }
@@ -1108,48 +1187,54 @@
           <span class="text-[10px] font-bold uppercase px-2.5 py-1 rounded-lg bg-amber-400/15 text-amber-300 border border-amber-400/30 shrink-0">${escapeHtml(p.status)}</span>
         </div>
       `).join("");
-      // Donasi: Antrean Konfirmasi (Refresh, Konfirmasi ke Lonceng, Hapus) + Riwayat
-      state.pendingDonations = state.pendingDonations || [];
-      state.donations = state.donations || [];
-      const pendingCount = state.pendingDonations.length;
-      const badgeEl = document.getElementById("edPendingBadge");
-      if (badgeEl) {
-        badgeEl.textContent = `Menunggu konfirmasi: ${pendingCount} data (klik Refresh Data untuk sinkronisasi)`;
+
+      // Gallery
+      document.getElementById("galleryContainer").innerHTML = state.gallery.map(g => `
+        <div class="gold-glow-card rounded-2xl overflow-hidden">
+          <img src="${escapeAttr(g.url)}" onerror="this.src='https://placehold.co/600x360/13294a/f3cf7a?text=Foto+Kegiatan'" alt="${escapeAttr(g.title)}" class="w-full h-44 object-cover" />
+          <div class="p-3.5">
+            <p class="font-display font-bold text-sm text-white">${escapeHtml(g.title)}</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(g.date || "")}</p>
+          </div>
+        </div>
+      `).join("");
+
+      // Schedules
+      document.getElementById("scheduleContainer").innerHTML = state.schedules.map(s => `
+        <div class="gold-glow-card rounded-2xl p-3.5 space-y-1">
+          <p class="font-display font-bold text-sm text-white">${escapeHtml(s.title)}</p>
+          <p class="text-xs text-amber-200">${escapeHtml(s.date)}</p>
+          <p class="text-xs text-slate-300">${escapeHtml(s.place)}</p>
+        </div>
+      `).join("");
+
+      // Announcements
+      document.getElementById("announcementsContainer").innerHTML = state.announcements.map(a => `
+        <div class="gold-glow-card rounded-2xl p-3.5 space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <p class="font-display font-bold text-sm text-amber-300">${escapeHtml(a.title)}</p>
+            <span class="text-[10px] text-slate-400 shrink-0">${escapeHtml(a.time || "")}</span>
+          </div>
+          <p class="text-xs text-slate-200 leading-relaxed">${escapeHtml(a.body)}</p>
+        </div>
+      `).join("");
+
+      // QRIS & Transfer Bank
+      document.getElementById("qrisImage").src = state.qrisUrl;
+      document.getElementById("qrisMerchant").textContent = state.qrisMerchant;
+      document.getElementById("qrisNote").textContent = state.qrisNote;
+      document.getElementById("bankNameDisplay").textContent = state.bankName || "BRI";
+      document.getElementById("bankAccountDisplay").textContent = state.bankAccount || "0000-0000-0000-000";
+      document.getElementById("bankHolderDisplay").textContent = state.bankHolder || "HIPORTAL KALIPAN";
+
+      // Latest News on Home
+      if (state.gallery.length) {
+        document.getElementById("latestNewsTitle").textContent = state.gallery[0].title;
+        document.getElementById("latestNewsMeta").textContent = state.gallery[0].date || "Dokumentasi Terbaru";
+        document.getElementById("latestNewsThumb").src = state.gallery[0].url;
       }
 
-      const pendingHtml = state.pendingDonations.map((d, i) => `
-        <div class="bg-[#122645] border border-amber-400/40 rounded-xl p-2.5 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <span class="inline-block text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-amber-400 text-[#071224] mb-1">Menunggu Konfirmasi</span>
-              <p class="text-xs font-bold text-white truncate">${escapeHtml(d.name)} • Rp ${Number(d.amount || 0).toLocaleString("id-ID")}</p>
-              <p class="text-[10px] text-slate-300">${escapeHtml(d.time || "")}</p>
-            </div>
-          </div>
-          <div class="flex gap-1.5">
-            <button type="button" onclick="approvePendingDonation(${i})" class="flex-1 py-1.5 rounded-lg bg-emerald-500/25 border border-emerald-400/50 text-emerald-200 text-[10px] font-bold cursor-pointer">
-              Konfirmasi &amp; Tampil di Lonceng
-            </button>
-            <button type="button" onclick="deletePendingDonation(${i})" class="px-2.5 py-1.5 rounded-lg bg-rose-500/20 text-rose-200 text-[10px] font-bold cursor-pointer">
-              Hapus
-            </button>
-          </div>
-        </div>
-      `).join("");
-
-      const approvedHtml = state.donations.map((d, i) => `
-        <div class="bg-[#071224] border border-amber-400/20 rounded-xl p-2.5 flex items-center justify-between gap-2">
-          <div class="min-w-0">
-            <span class="inline-block text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 mb-1">Terkonfirmasi</span>
-            <p class="text-xs font-bold text-white truncate">${escapeHtml(d.name)} • Rp ${Number(d.amount || 0).toLocaleString("id-ID")}</p>
-            <p class="text-[10px] text-slate-400">${escapeHtml(d.time || "")}</p>
-          </div>
-          <button type="button" onclick="deleteDonationItem(${i})" class="px-2 py-1 rounded bg-rose-500/20 text-rose-200 text-[10px] font-bold cursor-pointer shrink-0">Hapus</button>
-        </div>
-      `).join("");
-
-      document.getElementById("edDonationList").innerHTML =
-        (pendingHtml + approvedHtml) || `<p class="text-[11px] text-slate-400">Belum ada catatan donasi.</p>`;
+      renderChats();
       lucide.createIcons();
     }
 
@@ -1180,6 +1265,9 @@
       document.getElementById("edHeroTitle").value = state.hero.title;
       document.getElementById("edHeroDate").value = state.hero.dateTime;
       document.getElementById("edHeroLoc").value = state.hero.location;
+      document.getElementById("edBankName").value = state.bankName || "";
+      document.getElementById("edBankAccount").value = state.bankAccount || "";
+      document.getElementById("edBankHolder").value = state.bankHolder || "";
       document.getElementById("edFirebaseJson").value = state.cloud.firebaseJson || "";
       document.getElementById("edOneSignalId").value = state.cloud.oneSignalAppId || "";
       renderEditorLists();
@@ -1228,17 +1316,47 @@
         </div>
       `).join("") || `<p class="text-[11px] text-slate-400">Belum ada pengumuman.</p>`;
 
-      // Donasi: Hapus manual
+      // Donasi: Antrean Konfirmasi + Riwayat
+      state.pendingDonations = state.pendingDonations || [];
       state.donations = state.donations || [];
-      document.getElementById("edDonationList").innerHTML = state.donations.map((d, i) => `
+      const badgeEl = document.getElementById("edPendingBadge");
+      if (badgeEl) {
+        badgeEl.textContent = `Menunggu konfirmasi: ${state.pendingDonations.length} data (klik Refresh Data untuk sinkronisasi)`;
+      }
+
+      const pendingHtml = state.pendingDonations.map((d, i) => `
+        <div class="bg-[#122645] border border-amber-400/40 rounded-xl p-2.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <span class="inline-block text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-amber-400 text-[#071224] mb-1">Menunggu Konfirmasi</span>
+              <p class="text-xs font-bold text-white truncate">${escapeHtml(d.name)} • Rp ${Number(d.amount || 0).toLocaleString("id-ID")}</p>
+              <p class="text-[10px] text-slate-300">${escapeHtml(d.time || "")}</p>
+            </div>
+          </div>
+          <div class="flex gap-1.5">
+            <button type="button" onclick="approvePendingDonation(${i})" class="flex-1 py-1.5 rounded-lg bg-emerald-500/25 border border-emerald-400/50 text-emerald-200 text-[10px] font-bold cursor-pointer">
+              Konfirmasi &amp; Tampil di Lonceng
+            </button>
+            <button type="button" onclick="deletePendingDonation(${i})" class="px-2.5 py-1.5 rounded-lg bg-rose-500/20 text-rose-200 text-[10px] font-bold cursor-pointer">
+              Hapus
+            </button>
+          </div>
+        </div>
+      `).join("");
+
+      const approvedHtml = state.donations.map((d, i) => `
         <div class="bg-[#071224] border border-amber-400/20 rounded-xl p-2.5 flex items-center justify-between gap-2">
           <div class="min-w-0">
+            <span class="inline-block text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 mb-1">Terkonfirmasi</span>
             <p class="text-xs font-bold text-white truncate">${escapeHtml(d.name)} • Rp ${Number(d.amount || 0).toLocaleString("id-ID")}</p>
             <p class="text-[10px] text-slate-400">${escapeHtml(d.time || "")}</p>
           </div>
           <button type="button" onclick="deleteDonationItem(${i})" class="px-2 py-1 rounded bg-rose-500/20 text-rose-200 text-[10px] font-bold cursor-pointer shrink-0">Hapus</button>
         </div>
-      `).join("") || `<p class="text-[11px] text-slate-400">Belum ada catatan donasi.</p>`;
+      `).join("");
+
+      document.getElementById("edDonationList").innerHTML =
+        (pendingHtml + approvedHtml) || `<p class="text-[11px] text-slate-400">Belum ada catatan donasi.</p>`;
     }
 
     window.saveBrandFromEditor = async function() {
@@ -1385,7 +1503,6 @@
       renderAll();
       renderEditorLists();
 
-      // Notifikasi lokal browser jika diizinkan
       if ("Notification" in window && Notification.permission === "granted") {
         new Notification(title, { body });
       }
@@ -1419,20 +1536,38 @@
       renderEditorLists();
       showToast("Pengumuman dihapus");
     };
+
     function pushDonationToBell(name, amount) {
       const formatted = Number(amount || 0).toLocaleString("id-ID");
       const time = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
       const title = "🎉 Donasi Baru Diterima!";
       const body = `Terimakasih kepada ${name} Sudah mendukung organisasi bola voli hiportal! (Rp ${formatted}) 🥰🙌✨🏐`;
+      const donationId = `don_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
 
       state.donations = state.donations || [];
-      state.donations.unshift({ name, amount: Number(amount || 0), time });
-      state.announcements.unshift({ title, body, time });
+      state.donations.unshift({ id: donationId, name, amount: Number(amount || 0), time });
+      state.announcements.unshift({ id: donationId, linkedDonationId: donationId, title, body, time });
       document.getElementById("notifBadge").classList.remove("hidden");
 
       if ("Notification" in window && Notification.permission === "granted") {
         new Notification(title, { body });
       }
+    }
+
+    function removeDonationAnnouncements(donation) {
+      if (!donation) return;
+      const formatted = Number(donation.amount || 0).toLocaleString("id-ID");
+      const expectedBody = `Terimakasih kepada ${donation.name} Sudah mendukung organisasi bola voli hiportal! (Rp ${formatted}) 🥰🙌✨🏐`;
+
+      state.announcements = (state.announcements || []).filter(a => {
+        if (donation.id && (a.linkedDonationId === donation.id || a.id === donation.id)) {
+          return false;
+        }
+        if (a.body === expectedBody) {
+          return false;
+        }
+        return true;
+      });
     }
 
     window.submitDonationConfirm = async function(e) {
@@ -1489,11 +1624,14 @@
 
     window.deletePendingDonation = async function(index) {
       state.pendingDonations = state.pendingDonations || [];
+      const removed = state.pendingDonations[index];
       state.pendingDonations.splice(index, 1);
+      removeDonationAnnouncements(removed);
       saveLocalState();
       await syncStateToFirebase();
+      renderAll();
       renderEditorLists();
-      showToast("Antrean konfirmasi donasi dihapus");
+      showToast("Antrean konfirmasi donasi & notifikasi lonceng dihapus");
     };
 
     window.addManualDonation = async function() {
@@ -1503,12 +1641,15 @@
       if (!name || amount <= 0) return;
 
       const time = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+      const donationId = `don_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
       state.donations = state.donations || [];
-      state.donations.unshift({ name, amount, time });
+      state.donations.unshift({ id: donationId, name, amount, time });
 
       if (pushBell) {
         const formatted = amount.toLocaleString("id-ID");
         state.announcements.unshift({
+          id: donationId,
+          linkedDonationId: donationId,
           title: "🎉 Donasi Baru Diterima!",
           body: `Terimakasih kepada ${name} Sudah mendukung organisasi bola voli hiportal! (Rp ${formatted}) 🥰🙌✨🏐`,
           time
@@ -1527,11 +1668,47 @@
 
     window.deleteDonationItem = async function(index) {
       state.donations = state.donations || [];
+      const removed = state.donations[index];
       state.donations.splice(index, 1);
+      removeDonationAnnouncements(removed);
       saveLocalState();
       await syncStateToFirebase();
+      renderAll();
       renderEditorLists();
-      showToast("Informasi donasi dihapus");
+      showToast("Informasi donasi & notifikasi lonceng dihapus");
+    };
+
+    window.saveBankInfoFromEditor = async function() {
+      state.bankName = document.getElementById("edBankName").value.trim() || "BRI";
+      state.bankAccount = document.getElementById("edBankAccount").value.trim() || "0000-0000-0000-000";
+      state.bankHolder = document.getElementById("edBankHolder").value.trim() || "HIPORTAL KALIPAN";
+      saveLocalState();
+      await syncStateToFirebase();
+      renderAll();
+      showToast("Informasi rekening bank tersimpan");
+    };
+
+    window.copyBankAccount = function() {
+      const account = (state.bankAccount || "").trim();
+      if (!account) return;
+      const temp = document.createElement("textarea");
+      temp.value = account;
+      temp.setAttribute("readonly", "");
+      temp.style.position = "absolute";
+      temp.style.left = "-9999px";
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      showToast("Nomor rekening disalin: " + account);
+    };
+
+    window.saveCloudConfig = function() {
+      state.cloud.firebaseJson = document.getElementById("edFirebaseJson").value.trim();
+      state.cloud.oneSignalAppId = document.getElementById("edOneSignalId").value.trim();
+      saveLocalState();
+      initCloudIntegrations();
+      showToast("Konfigurasi cloud disimpan");
     };
 
     // Chat Publik (Firebase + Fallback Lokal)
@@ -1609,7 +1786,7 @@
       try {
         const clean = structuredClone(state);
         delete clean.chats;
-        await setDoc(doc(fbDb, "hiportal_config", "main"), clean, { merge: true });
+        await setDoc(doc(fbDb, "hiportal_config", "main"), clean);
       } catch (err) {
         console.warn("Gagal sync config Firebase:", err);
       }
@@ -1650,11 +1827,23 @@
 
         if (fbUnsubState) fbUnsubState();
         fbUnsubState = onSnapshot(doc(fbDb, "hiportal_config", "main"), snap => {
-          if (snap.exists() && !editorUnlocked) {
+          if (snap.exists()) {
             const remote = snap.data();
-            state = { ...state, ...remote, cloud: state.cloud };
+            const prevAnnLen = (state.announcements || []).length;
+            state = {
+              ...state,
+              ...remote,
+              announcements: Array.isArray(remote.announcements) ? remote.announcements : [],
+              donations: Array.isArray(remote.donations) ? remote.donations : [],
+              pendingDonations: Array.isArray(remote.pendingDonations) ? remote.pendingDonations : [],
+              cloud: state.cloud
+            };
             saveLocalState();
             renderAll();
+            if (editorUnlocked) renderEditorLists();
+            if ((state.announcements || []).length > prevAnnLen) {
+              document.getElementById("notifBadge").classList.remove("hidden");
+            }
           }
         }, err => console.warn("Config snapshot error:", err));
       } catch (err) {
