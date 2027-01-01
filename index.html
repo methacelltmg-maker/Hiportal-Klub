@@ -2433,6 +2433,52 @@ function bunyiLoncengChat() {
     console.warn("Audio diblokir browser sebelum ada interaksi:", e);
   }
 }
+    // === MENU HAPUS RIWAYAT CHAT DI EDITOR ===
+window.hapusSemuaRiwayatChat = async function() {
+  if (!confirm("Yakin ingin menghapus seluruh riwayat Chat Publik (termasuk pesan tes)?")) return;
+
+  try {
+    state.chats = [];
+    window._unreadChatCount = 0;
+    saveLocalState();
+    renderChats();
+
+    if (fbDb) {
+      const snap = await getDocs(collection(fbDb, "hiportal_public_chat"));
+      const hapusSemua = [];
+      snap.forEach((dok) => {
+        hapusSemua.push(deleteDoc(doc(fbDb, "hiportal_public_chat", dok.id)));
+      });
+      await Promise.all(hapusSemua);
+    }
+    showToast("Semua riwayat chat berhasil dihapus permanen");
+  } catch (err) {
+    console.error("Gagal hapus chat:", err);
+    showToast("Chat lokal dibersihkan");
+  }
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+  const editorSec = document.getElementById("tab-editor");
+  if (editorSec && !document.getElementById("editorChatCleanBox")) {
+    const box = document.createElement("div");
+    box.id = "editorChatCleanBox";
+    box.className = "gold-glow-card rounded-2xl p-4 space-y-2.5 mt-4 border border-rose-500/30";
+    box.innerHTML = `
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <h4 class="font-display font-bold text-sm text-white">Kelola Chat Publik</h4>
+          <p class="text-[11px] text-slate-300/80">Hapus riwayat chat &amp; pesan tes agar tidak menumpuk</p>
+        </div>
+        <button type="button" onclick="hapusSemuaRiwayatChat()" class="shrink-0 px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shadow">
+          Hapus Semua Chat
+        </button>
+      </div>
+    `;
+    editorSec.appendChild(box);
+  }
+});
+
 
 
     document.addEventListener("DOMContentLoaded", () => {
