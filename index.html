@@ -328,7 +328,9 @@
                 <span class="text-[11px] text-slate-300/80 mt-0.5">Kontribusi &amp; Pembayaran</span>
               </button>
 
-              <button type="button" onclick="switchTab('chat')" class="gold-glow-card rounded-2xl p-4 flex flex-col items-center text-center hover:brightness-110 transition cursor-pointer">
+                        <button type="button" onclick="switchTab('chat')" class="relative gold-glow-card rounded-2xl p-4 flex flex-col items-center justify-center text-center">
+            <span id="chatUnreadBadge" class="hidden absolute top-2.5 right-2.5 min-w-[20px] h-5 px-1.5 rounded-full bg-rose-600 text-white text-[10px] font-extrabold flex items-center justify-center shadow">0</span>
+
                 <div class="w-12 h-12 rounded-2xl bg-amber-400/15 border border-amber-400/40 flex items-center justify-center text-amber-300 mb-2.5">
                   <i data-lucide="message-square-text" class="w-6 h-6"></i>
                 </div>
