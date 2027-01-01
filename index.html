@@ -1237,11 +1237,19 @@
         }
       });
 
-      if (tabName === "announcements") {
+            if (tabName === "announcements") {
         document.getElementById("notifBadge").classList.add("hidden");
+      }
+      if (tabName === "chat") {
+        window._unreadChatCount = 0;
+        const cardBadge = document.getElementById("chatUnreadBadge");
+        if (cardBadge) cardBadge.classList.add("hidden");
+        const navBadge = document.getElementById("navChatUnreadBadge");
+        if (navBadge) navBadge.classList.add("hidden");
       }
       lucide.createIcons();
     };
+
 
     // Password Editor Gate
     window.openEditorGate = function() {
