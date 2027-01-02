@@ -2199,6 +2199,8 @@ if (!rawText) return;
 const sender = sensorKataKasar(rawSender);
 const text = sensorKataKasar(rawText);
       const time = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+      window._waktuKirimSendiri = Date.now();
+        kirimPushOneSignal("Chat Baru - " + sender, text);
 
       if (fbDb) {
         try {
@@ -2208,8 +2210,7 @@ const text = sensorKataKasar(rawText);
             time,
             createdAt: Date.now()
           });
-                  window._waktuKirimSendiri = Date.now();
-        kirimPushOneSignal("Chat Baru - " + sender, text);
+                  
 
           document.getElementById("chatInput").value = "";
           return;
